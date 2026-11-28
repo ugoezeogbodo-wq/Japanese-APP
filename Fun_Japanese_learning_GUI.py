@@ -1627,7 +1627,7 @@ def whackaa():
     ninebynine()
 
     
-kanji_mid()
+start_up()
 
 def switch():
     if theme.get() == 1:
@@ -2138,8 +2138,9 @@ def indicator(page):
 
 
 def resize_static(label, image, per, min_h, mode, min_w, text_label,full):
+    global cover 
 
-    if label == cover:
+    if label is not None and label is cover:
         if image is None:
             active_pil = getattr(label, "active_pil_image", None)
         if active_pil is None:
@@ -2269,8 +2270,9 @@ def resize(e=None):
     resize_static(None, image = None, per = 0, min_h=0, mode = "w", min_w = 0, text_label = kai_textr, full = "just_text")
     resize_static(pic,image = ext.new_deck_image,per = .425, min_h=None, min_w=591, mode  = "w", text_label=pic_label, full = False)
     resize_static(pic_add, image = ext.add_card_image, per = .45, min_h=421, mode = "h", min_w = None, text_label=None, full = False)
-    resize_static(cover,image=None,per=.5,min_h = 0, mode = "w", min_w=810,text_label=None, full = False)
+    resize_static(cover,image=None,per=.54,min_h = 0, mode = "w", min_w=810,text_label=None, full = False)
     resize_static(kai_picture,image=ext.delete_image,per = .36, min_h=314, mode = "h", min_w=0, text_label=None, full = False)
+    resize_static(intro_label,image=ext.intro_image,per = .52,min_h=0,mode="w",min_w=729, text_label=None, full = False)
     resize_static(m_one,image=None,per = .6, min_h=314, mode = "h", min_w=0, text_label=None, full = "button")
     resize_static(m_two,image=None,per = .6, min_h=314, mode = "h", min_w=0, text_label=None, full = "button")
     resize_static(m_three,image=None,per = .6, min_h=314, mode = "h", min_w=0, text_label=None, full = "button")

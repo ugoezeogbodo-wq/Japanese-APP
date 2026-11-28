@@ -43,7 +43,7 @@ deck_n = {
 }
 
 c_deck = ""
-title1 = "COOL KANJI"
+title1 = "Empty Deck"
 title2 = "Empty Deck"
 title3 = "Empty Deck"
 
@@ -64,7 +64,7 @@ dpink = ("#D05A73","#8C3664")
 bpink = ("#EFAAB9","#B7659D")
 ddpink = ("#A14055","#712946")
 
-ext1 = "N"
+ext1 = "Y"
 ext2 = "Y"
 ext3 = "Y"
 
