@@ -4,21 +4,7 @@ import os
 
 DATA_FILE = "character_data.json"
 
-Extra_1 = [{
-        "character": "一",
-        "meaning": "ngh",
-        "meaning2": None,
-        "hiragana": "いち",
-        "romaji": "ichi",
-        "type": "Numeral",
-        "radicals": ["一"],
-        "status_reading": 0,
-        "due_time_reading": None,
-        "status_meaning": 0,
-        "due_time_meaning": None,
-        "mnemonic_reading": "An itchy (ichi) finger pointing at number one.",
-        "mnemonic_meaning": "A single horizontal line representing the number one. ✨"
-    }]
+Extra_1 = []
 
 Extra_2 = []
 
@@ -1659,7 +1645,7 @@ Kanji_n5 = [
     {
         "character": "間",
         "meaning": "interval",
-        "meaning2": "space / between",
+        "meaning2": "space",
         "hiragana": "あいだ",
         "romaji": "aida",
         "type": "Noun",
@@ -2686,7 +2672,7 @@ Kanji_n4 = [
     {
         "character": "洋",
         "meaning": "ocean",
-        "meaning2": "Western style",
+        "meaning2": None,
         "hiragana": "よう",
         "romaji": "you",
         "type": "Noun",
@@ -3017,7 +3003,7 @@ Kanji_n4 = [
     {
         "character": "料",
         "meaning": "fee",
-        "meaning2": "material",
+        "meaning2": None,
         "hiragana": "りょう",
         "romaji": "ryou",
         "type": "Noun",
@@ -3169,10 +3155,9 @@ Kanji_n3 = [
         "mnemonic_meaning": "Doing what is right and correction (正) branching out to govern politics."
     },
     {
-        "character": "政",
         "character": "治",
         "meaning": "reign",
-        "meaning2": "cure / govern",
+        "meaning2": "cure",
         "hiragana": "じ",
         "romaji": "ji",
         "type": "Verb",
@@ -3187,7 +3172,7 @@ Kanji_n3 = [
     {
         "character": "経",
         "meaning": "pass through",
-        "meaning2": "longitude / economics",
+        "meaning2": None,
         "hiragana": "けい",
         "romaji": "kei",
         "type": "Verb",
@@ -3202,7 +3187,7 @@ Kanji_n3 = [
     {
         "character": "済",
         "meaning": "settle",
-        "meaning2": "finish / economy",
+        "meaning2": "finish",
         "hiragana": "さい",
         "romaji": "sai",
         "type": "Verb",
@@ -3262,7 +3247,7 @@ Kanji_n3 = [
     {
         "character": "相",
         "meaning": "mutual",
-        "meaning2": "minister / inter-",
+        "meaning2": None,
         "hiragana": "そう",
         "romaji": "sou",
         "type": "Prefix",
@@ -3307,7 +3292,7 @@ Kanji_n3 = [
     {
         "character": "果",
         "meaning": "fruit",
-        "meaning2": "result / carry out",
+        "meaning2": "result",
         "hiragana": "か",
         "romaji": "ka",
         "type": "Noun",
@@ -3367,7 +3352,7 @@ Kanji_n3 = [
     {
         "character": "望",
         "meaning": "wish",
-        "meaning2": "hope / desire",
+        "meaning2": "hope",
         "hiragana": "ぼう",
         "romaji": "bou",
         "type": "Verb",
@@ -3397,7 +3382,7 @@ Kanji_n3 = [
     {
         "character": "組",
         "meaning": "group",
-        "meaning2": "association / team",
+        "meaning2": "association",
         "hiragana": "くみ",
         "romaji": "kumi",
         "type": "Noun",
@@ -3412,7 +3397,7 @@ Kanji_n3 = [
     {
         "character": "織",
         "meaning": "weave",
-        "meaning2": "fabric / textile",
+        "meaning2": "fabric",
         "hiragana": "しょく",
         "romaji": "shoku",
         "type": "Verb",
@@ -3442,7 +3427,7 @@ Kanji_n3 = [
     {
         "character": "認",
         "meaning": "acknowledge",
-        "meaning2": "recognize / admit",
+        "meaning2": "recognize",
         "hiragana": "にん",
         "romaji": "nin",
         "type": "Verb",
@@ -3457,7 +3442,7 @@ Kanji_n3 = [
     {
         "character": "確",
         "meaning": "certain",
-        "meaning2": "sure / firm",
+        "meaning2": "sure",
         "hiragana": "かく",
         "romaji": "kaku",
         "type": "Adjective",
@@ -3502,7 +3487,7 @@ Kanji_n3 = [
     {
         "character": "視",
         "meaning": "look at",
-        "meaning2": "inspect / vision",
+        "meaning2": "inspect",
         "hiragana": "し",
         "romaji": "shi",
         "type": "Verb",
@@ -3533,7 +3518,7 @@ Kanji_n3 = [
     {
         "character": "表",
         "meaning": "surface",
-        "meaning2": "table / chart",
+        "meaning2": "table",
         "hiragana": "ひょう",
         "romaji": "hyou",
         "type": "Noun",
@@ -3548,7 +3533,7 @@ Kanji_n3 = [
     {
         "character": "現",
         "meaning": "appear",
-        "meaning2": "present / actual",
+        "meaning2": "present",
         "hiragana": "げん",
         "romaji": "gen",
         "type": "Verb",
@@ -3578,7 +3563,7 @@ Kanji_n3 = [
     {
         "character": "度",
         "meaning": "degree",
-        "meaning2": "time / occurrence",
+        "meaning2": "time",
         "hiragana": "ど",
         "romaji": "do",
         "type": "Noun",
@@ -3593,7 +3578,7 @@ Kanji_n3 = [
     {
         "character": "数",
         "meaning": "number",
-        "meaning2": "figure / count",
+        "meaning2": "figure",
         "hiragana": "かず",
         "romaji": "kazu",
         "type": "Noun",
@@ -3608,7 +3593,7 @@ Kanji_n3 = [
     {
         "character": "全",
         "meaning": "whole",
-        "meaning2": "entire / complete",
+        "meaning2": "entire",
         "hiragana": "ぜん",
         "romaji": "zen",
         "type": "Adjective",
@@ -3623,7 +3608,7 @@ Kanji_n3 = [
     {
         "character": "部",
         "meaning": "part",
-        "meaning2": "section / department",
+        "meaning2": "section",
         "hiragana": "ぶ",
         "romaji": "bu",
         "type": "Noun",
@@ -3653,7 +3638,7 @@ Kanji_n3 = [
     {
         "character": "局",
         "meaning": "bureau",
-        "meaning2": "office / board",
+        "meaning2": "office",
         "hiragana": "きょく",
         "romaji": "kyoku",
         "type": "Noun",
@@ -3668,7 +3653,7 @@ Kanji_n3 = [
     {
         "character": "定",
         "meaning": "decide",
-        "meaning2": "fix / establish",
+        "meaning2": "fix",
         "hiragana": "てい",
         "romaji": "tei",
         "type": "Verb",
@@ -3683,7 +3668,7 @@ Kanji_n3 = [
     {
         "character": "容",
         "meaning": "contain",
-        "meaning2": "form / appearance",
+        "meaning2": "form",
         "hiragana": "よう",
         "romaji": "you",
         "type": "Verb",
@@ -3773,7 +3758,7 @@ Kanji_n3 = [
     {
         "character": "結",
         "meaning": "tie",
-        "meaning2": "join / conclude",
+        "meaning2": "join",
         "hiragana": "けつ",
         "romaji": "ketsu",
         "type": "Verb",
@@ -3818,7 +3803,7 @@ Kanji_n3 = [
     {
         "character": "共",
         "meaning": "together",
-        "meaning2": "both / co-",
+        "meaning2": "both",
         "hiragana": "きょう",
         "romaji": "kyou",
         "type": "Prefix",
@@ -3924,7 +3909,7 @@ Kanji_n3 = [
     {
         "character": "調",
         "meaning": "investigate",
-        "meaning2": "tone / harmony",
+        "meaning2": "tone",
         "hiragana": "ちょう",
         "romaji": "chou",
         "type": "Verb",
@@ -3954,7 +3939,7 @@ Kanji_n3 = [
     {
         "character": "調査",
         "meaning": "investigation",
-        "meaning2": "survey / research",
+        "meaning2": "survey",
         "hiragana": "ちょうさ",
         "romaji": "chousa",
         "type": "Noun",
@@ -3969,7 +3954,7 @@ Kanji_n3 = [
     {
         "character": "法",
         "meaning": "law",
-        "meaning2": "method / rule",
+        "meaning2": "method",
         "hiragana": "ほう",
         "romaji": "hou",
         "type": "Noun",
@@ -3984,7 +3969,7 @@ Kanji_n3 = [
     {
         "character": "律",
         "meaning": "regulation",
-        "meaning2": "law / rhythm",
+        "meaning2": "law",
         "hiragana": "りつ",
         "romaji": "ritsu",
         "type": "Noun",
@@ -4014,7 +3999,7 @@ Kanji_n3 = [
     {
         "character": "民",
         "meaning": "people",
-        "meaning2": "nation / citizens",
+        "meaning2": "nation",
         "hiragana": "みん",
         "romaji": "min",
         "type": "Noun",
@@ -4029,7 +4014,7 @@ Kanji_n3 = [
     {
         "character": "国民",
         "meaning": "national",
-        "meaning2": "citizen / public",
+        "meaning2": "citizen",
         "hiragana": "こくみん",
         "romaji": "kokumin",
         "type": "Noun",
@@ -4044,7 +4029,7 @@ Kanji_n3 = [
     {
         "character": "連",
         "meaning": "take along",
-        "meaning2": "connect / group",
+        "meaning2": "connect",
         "hiragana": "れん",
         "romaji": "ren",
         "type": "Verb",
@@ -4059,7 +4044,7 @@ Kanji_n3 = [
     {
         "character": "絡",
         "meaning": "entangle",
-        "meaning2": "bind / connect",
+        "meaning2": "bind",
         "hiragana": "らく",
         "romaji": "raku",
         "type": "Verb",
@@ -4134,7 +4119,7 @@ Kanji_n3 = [
     {
         "character": "関",
         "meaning": "barrier",
-        "meaning2": "connection / concern",
+        "meaning2": "connection",
         "hiragana": "かん",
         "romaji": "kan",
         "type": "Noun",
@@ -4149,7 +4134,7 @@ Kanji_n3 = [
     {
         "character": "係",
         "meaning": "person in charge",
-        "meaning2": "connection / duty",
+        "meaning2": None,
         "hiragana": "かかり",
         "romaji": "kakari",
         "type": "Noun",
@@ -4224,7 +4209,7 @@ Kanji_n3 = [
     {
         "character": "相手",
         "meaning": "partner",
-        "meaning2": "opponent / companion",
+        "meaning2": "opponent",
         "hiragana": "あいて",
         "romaji": "aite",
         "type": "Noun",
@@ -4298,8 +4283,8 @@ Kanji_n3 = [
     },
     {
         "character": "部",
-        "meaning": "copy",
-        "meaning2": "counter for books",
+        "meaning2": None,
+        "meaning": "counter for books",
         "hiragana": "ぶ",
         "romaji": "bu",
         "type": "Counter",
@@ -4374,7 +4359,7 @@ Kanji_n3 = [
     {
         "character": "感",
         "meaning": "feel",
-        "meaning2": "emotion / sensation",
+        "meaning2": "emotion",
         "hiragana": "かん",
         "romaji": "kan",
         "type": "Verb",
@@ -4404,7 +4389,7 @@ Kanji_n3 = [
     {
         "character": "情",
         "meaning": "feeling",
-        "meaning2": "passion / condition",
+        "meaning2": "passion",
         "hiragana": "じょう",
         "romaji": "jou",
         "type": "Noun",
@@ -4419,7 +4404,7 @@ Kanji_n3 = [
     {
         "character": "報",
         "meaning": "report",
-        "meaning2": "reward",
+        "meaning2": None,
         "hiragana": "ほう",
         "romaji": "hou",
         "type": "Verb",
@@ -4434,7 +4419,7 @@ Kanji_n3 = [
     {
         "character": "情報",
         "meaning": "information",
-        "meaning2": "news / data",
+        "meaning2": "news",
         "hiragana": "じょうほう",
         "romaji": "jouhou",
         "type": "Noun",
@@ -4464,7 +4449,7 @@ Kanji_n3 = [
     {
         "character": "術",
         "meaning": "art",
-        "meaning2": "means / technique",
+        "meaning2": "means",
         "hiragana": "じゅつ",
         "romaji": "jutsu",
         "type": "Noun",
@@ -4479,7 +4464,7 @@ Kanji_n3 = [
     {
         "character": "技術",
         "meaning": "technology",
-        "meaning2": "technique / skill",
+        "meaning2": "technique",
         "hiragana": "ぎじゅつ",
         "romaji": "gijutsu",
         "type": "Noun",
@@ -4494,7 +4479,7 @@ Kanji_n3 = [
     {
         "character": "点",
         "meaning": "point",
-        "meaning2": "mark / score",
+        "meaning2": "mark",
         "hiragana": "てん",
         "romaji": "ten",
         "type": "Noun",
@@ -4509,7 +4494,7 @@ Kanji_n3 = [
     {
         "character": "欠点",
         "meaning": "defect",
-        "meaning2": "flaw / fault",
+        "meaning2": "flaw",
         "hiragana": "けってん",
         "romaji": "ketten",
         "type": "Noun",
@@ -4542,7 +4527,7 @@ Kanji_n2 = [
     {
         "character": "環境",
         "meaning": "environment",
-        "meaning2": "circumstance",
+        "meaning2": None,
         "hiragana": "かんきょう",
         "romaji": "kankyou",
         "type": "Noun",
@@ -4572,7 +4557,7 @@ Kanji_n2 = [
     {
         "character": "政",
         "meaning": "politics",
-        "meaning2": "government",
+        "meaning2": None,
         "hiragana": "せい",
         "romaji": "sei",
         "type": "Noun",
@@ -4587,7 +4572,7 @@ Kanji_n2 = [
     {
         "character": "政府",
         "meaning": "government",
-        "meaning2": "administration",
+        "meaning2": None,
         "hiragana": "せいふ",
         "romaji": "seifu",
         "type": "Noun",
@@ -4602,7 +4587,7 @@ Kanji_n2 = [
     {
         "character": "表現",
         "meaning": "expression",
-        "meaning2": "representation",
+        "meaning2": None,
         "hiragana": "ひょうげん",
         "romaji": "hyougen",
         "type": "Noun",
@@ -4647,7 +4632,7 @@ Kanji_n2 = [
     {
         "character": "一般",
         "meaning": "general",
-        "meaning2": "common / ordinary",
+        "meaning2": "common",
         "hiragana": "いっぱん",
         "romaji": "ippan",
         "type": "Adjective",
@@ -4662,7 +4647,7 @@ Kanji_n2 = [
     {
         "character": "経験",
         "meaning": "experience",
-        "meaning2": "practical knowledge",
+        "meaning2": "knowledge",
         "hiragana": "けいけん",
         "romaji": "keiken",
         "type": "Noun",
@@ -4692,7 +4677,7 @@ Kanji_n2 = [
     {
         "character": "状況",
         "meaning": "situation",
-        "meaning2": "state of affairs",
+        "meaning2": None,
         "hiragana": "じょうきょう",
         "romaji": "joukyou",
         "type": "Noun",
@@ -4752,7 +4737,7 @@ Kanji_n2 = [
     {
         "character": "開発",
         "meaning": "development",
-        "meaning2": "exploitation",
+        "meaning2": None,
         "hiragana": "かいはつ",
         "romaji": "kaihatsu",
         "type": "Noun",
@@ -4812,7 +4797,7 @@ Kanji_n2 = [
     {
         "character": "代表",
         "meaning": "representative",
-        "meaning2": "representation",
+        "meaning2": None,
         "hiragana": "だいひょう",
         "romaji": "daihyou",
         "type": "Noun",
@@ -4949,7 +4934,7 @@ Kanji_n2 = [
     {
         "character": "対象",
         "meaning": "target",
-        "meaning2": "object of focus",
+        "meaning2": None,
         "hiragana": "たいしょう",
         "romaji": "taishou",
         "type": "Noun",
@@ -4994,7 +4979,7 @@ Kanji_n2 = [
     {
         "character": "主張",
         "meaning": "insistence",
-        "meaning2": "claim / assertion",
+        "meaning2": "assertion",
         "hiragana": "しゅちょう",
         "romaji": "shuchou",
         "type": "Noun",
@@ -5144,7 +5129,7 @@ Kanji_n2 = [
     {
         "character": "目的",
         "meaning": "purpose",
-        "meaning2": "goal / objective",
+        "meaning2": "goal",
         "hiragana": "もくてき",
         "romaji": "mokuteki",
         "type": "Noun",
@@ -5159,7 +5144,7 @@ Kanji_n2 = [
     {
         "character": "効果",
         "meaning": "effect",
-        "meaning2": "efficacy / result",
+        "meaning2": None,
         "hiragana": "こうか",
         "romaji": "kouka",
         "type": "Noun",
@@ -5325,7 +5310,7 @@ Kanji_n2 = [
     {
         "character": "検討",
         "meaning": "consideration",
-        "meaning2": "examination / study",
+        "meaning2": "examination",
         "hiragana": "けんとう",
         "romaji": "kentou",
         "type": "Noun",
@@ -5340,7 +5325,7 @@ Kanji_n2 = [
     {
         "character": "推進",
         "meaning": "propulsion",
-        "meaning2": "promotion / drive",
+        "meaning2": "promotion",
         "hiragana": "すいしん",
         "romaji": "suishin",
         "type": "Noun",
@@ -5370,7 +5355,7 @@ Kanji_n2 = [
     {
         "character": "背景",
         "meaning": "background",
-        "meaning2": "backdrop / context",
+        "meaning2": "context",
         "hiragana": "はいけい",
         "romaji": "haikei",
         "type": "Noun",
@@ -5445,7 +5430,7 @@ Kanji_n2 = [
     {
         "character": "調整",
         "meaning": "adjustment",
-        "meaning2": "tuning / coordination",
+        "meaning2": "tuning",
         "hiragana": "ちょうせい",
         "romaji": "chousei",
         "type": "Noun",
@@ -5460,7 +5445,7 @@ Kanji_n2 = [
     {
         "character": "支配",
         "meaning": "domination",
-        "meaning2": "rule / control",
+        "meaning2": "rule",
         "hiragana": "しはい",
         "romaji": "shihai",
         "type": "Noun",
@@ -5475,7 +5460,7 @@ Kanji_n2 = [
     {
         "character": "矛盾",
         "meaning": "contradiction",
-        "meaning2": "inconsistency",
+        "meaning2": None,
         "hiragana": "むじゅん",
         "romaji": "mujun",
         "type": "Noun",
@@ -5490,7 +5475,7 @@ Kanji_n2 = [
     {
         "character": "規模",
         "meaning": "scale",
-        "meaning2": "scope / size",
+        "meaning2": "scope",
         "hiragana": "きぼ",
         "romaji": "kibo",
         "type": "Noun",
@@ -5565,7 +5550,7 @@ Kanji_n2 = [
     {
         "character": "拡大",
         "meaning": "expansion",
-        "meaning2": "enlargement",
+        "meaning2": None,
         "hiragana": "かくだい",
         "romaji": "kakudai",
         "type": "Noun",
@@ -5580,7 +5565,7 @@ Kanji_n2 = [
     {
         "character": "縮小",
         "meaning": "reduction",
-        "meaning2": "shrinkage",
+        "meaning2": None,
         "hiragana": "しゅくしょう",
         "romaji": "shukushou",
         "type": "Noun",
@@ -5595,7 +5580,7 @@ Kanji_n2 = [
     {
         "character": "転換",
         "meaning": "conversion",
-        "meaning2": "shift / switch",
+        "meaning2": "shift",
         "hiragana": "てんかん",
         "romaji": "tenkan",
         "type": "Noun",
@@ -5625,7 +5610,7 @@ Kanji_n2 = [
     {
         "character": "観察",
         "meaning": "observation",
-        "meaning2": "inspection",
+        "meaning2": None,
         "hiragana": "かんさつ",
         "romaji": "kansatsu",
         "type": "Noun",
@@ -5640,7 +5625,7 @@ Kanji_n2 = [
     {
         "character": "推測",
         "meaning": "guess",
-        "meaning2": "conjecture / estimation",
+        "meaning2": "estimation",
         "hiragana": "すいそく",
         "romaji": "suisoku",
         "type": "Noun",
@@ -5701,7 +5686,7 @@ Kanji_n2 = [
     {
         "character": "検討",
         "meaning": "consideration",
-        "meaning2": "examination / study",
+        "meaning2": None,
         "hiragana": "けんとう",
         "romaji": "kentou",
         "type": "Noun",
@@ -5716,7 +5701,7 @@ Kanji_n2 = [
     {
         "character": "推進",
         "meaning": "propulsion",
-        "meaning2": "promotion / drive",
+        "meaning2": "promotion",
         "hiragana": "すいしん",
         "romaji": "suishin",
         "type": "Noun",
@@ -5746,7 +5731,7 @@ Kanji_n2 = [
     {
         "character": "背景",
         "meaning": "background",
-        "meaning2": "backdrop / context",
+        "meaning2": "backdrop",
         "hiragana": "はいけい",
         "romaji": "haikei",
         "type": "Noun",
@@ -5791,7 +5776,7 @@ Kanji_n2 = [
     {
         "character": "達成",
         "meaning": "achievement",
-        "meaning2": "accomplishment",
+        "meaning2": None,
         "hiragana": "たっせい",
         "romaji": "tassei",
         "type": "Noun",
@@ -5821,7 +5806,7 @@ Kanji_n2 = [
     {
         "character": "調整",
         "meaning": "adjustment",
-        "meaning2": "tuning / coordination",
+        "meaning2": "tuning",
         "hiragana": "ちょうせい",
         "romaji": "chousei",
         "type": "Noun",
@@ -5836,7 +5821,7 @@ Kanji_n2 = [
     {
         "character": "支配",
         "meaning": "domination",
-        "meaning2": "rule / control",
+        "meaning2": "rule",
         "hiragana": "しはい",
         "romaji": "shihai",
         "type": "Noun",
@@ -5866,7 +5851,7 @@ Kanji_n2 = [
     {
         "character": "規模",
         "meaning": "scale",
-        "meaning2": "scope / size",
+        "meaning2": "scope",
         "hiragana": "きぼ",
         "romaji": "kibo",
         "type": "Noun",
@@ -5926,7 +5911,7 @@ Kanji_n2 = [
     {
         "character": "構造",
         "meaning": "structure",
-        "meaning2": "construction",
+        "meaning2": None,
         "hiragana": "こうぞう",
         "romaji": "kouzou",
         "type": "Noun",
@@ -5971,7 +5956,7 @@ Kanji_n2 = [
     {
         "character": "転換",
         "meaning": "conversion",
-        "meaning2": "shift / switch",
+        "meaning2": "shift",
         "hiragana": "てんかん",
         "romaji": "tenkan",
         "type": "Noun",
@@ -6016,7 +6001,7 @@ Kanji_n2 = [
     {
         "character": "推測",
         "meaning": "guess",
-        "meaning2": "conjecture / estimation",
+        "meaning2": "estimation",
         "hiragana": "すいそく",
         "romaji": "suisoku",
         "type": "Noun",
@@ -6047,25 +6032,11 @@ Kanji_n2 = [
 
 Kanji_n1 = [
     # --- BATCH 1 (1 - 25): JLPT N1 Kanji (No N5/N4/N3/N2 Duplicates) ---
-    {
-        "character": "閣",
-        "meaning": "cabinet",
-        "meaning2": "palace / tower",
-        "hiragana": "かく",
-        "romaji": "kaku",
-        "type": "Noun",
-        "radicals": ["門", "各"],
-        "status_reading": 0,
-        "due_time_reading": None,
-        "status_meaning": 0,
-        "due_time_meaning": None,
-        "mnemonic_reading": "Cuckoo (kaku) bird sitting atop the prime minister's cabinet tower.",
-        "mnemonic_meaning": "A grand gate (門) for each (各) high minister in the cabinet."
-    },
+
     {
         "character": "僚",
         "meaning": "colleague",
-        "meaning2": "official / companion",
+        "meaning2": "companion",
         "hiragana": "りょう",
         "romaji": "ryou",
         "type": "Noun",
@@ -6080,7 +6051,7 @@ Kanji_n1 = [
     {
         "character": "閣僚",
         "meaning": "cabinet ministers",
-        "meaning2": "cabinet members",
+        "meaning2": None,
         "hiragana": "かくりょう",
         "romaji": "kakuryou",
         "type": "Noun",
@@ -6095,7 +6066,7 @@ Kanji_n1 = [
     {
         "character": "歳",
         "meaning": "years-old",
-        "meaning2": "age / opportunity",
+        "meaning2": "age",
         "hiragana": "さい",
         "romaji": "sai",
         "type": "Suffix",
@@ -6125,7 +6096,7 @@ Kanji_n1 = [
     {
         "character": "敷",
         "meaning": "spread",
-        "meaning2": "lay out / pave",
+        "meaning2": "lay out",
         "hiragana": "しき",
         "romaji": "shiki",
         "type": "Verb",
@@ -6140,7 +6111,7 @@ Kanji_n1 = [
     {
         "character": "敷地",
         "meaning": "site",
-        "meaning2": "plot of land",
+        "meaning2": "plot",
         "hiragana": "しきち",
         "romaji": "shikichi",
         "type": "Noun",
@@ -6155,7 +6126,7 @@ Kanji_n1 = [
     {
         "character": "詰",
         "meaning": "pack",
-        "meaning2": "close / press",
+        "meaning2": "press",
         "hiragana": "つ",
         "romaji": "tsu",
         "type": "Verb",
@@ -6170,7 +6141,7 @@ Kanji_n1 = [
     {
         "character": "缶",
         "meaning": "can",
-        "meaning2": "tin / jar",
+        "meaning2": "tin",
         "hiragana": "かん",
         "romaji": "kan",
         "type": "Noun",
@@ -6185,7 +6156,7 @@ Kanji_n1 = [
     {
         "character": "缶詰",
         "meaning": "canned food",
-        "meaning2": "tinned goods",
+        "meaning2": None,
         "hiragana": "かんづめ",
         "romaji": "kanzume",
         "type": "Noun",
@@ -6200,7 +6171,7 @@ Kanji_n1 = [
     {
         "character": "該",
         "meaning": "above-mentioned",
-        "meaning2": "the said / relevant",
+        "meaning2": None,
         "hiragana": "がい",
         "romaji": "gai",
         "type": "Prefix",
@@ -6215,7 +6186,7 @@ Kanji_n1 = [
     {
         "character": "該当",
         "meaning": "correspond",
-        "meaning2": "fall under / applicable",
+        "meaning2": "fall under",
         "hiragana": "がいとう",
         "romaji": "gaitou",
         "type": "Verb",
@@ -6230,7 +6201,7 @@ Kanji_n1 = [
     {
         "character": "僅",
         "meaning": "only",
-        "meaning2": "merely / a little",
+        "meaning2": "merely",
         "hiragana": "わず",
         "romaji": "wazu",
         "type": "Adverb",
@@ -6260,7 +6231,7 @@ Kanji_n1 = [
     {
         "character": "巧妙",
         "meaning": "ingenious",
-        "meaning2": "clever / subtle",
+        "meaning2": "clever",
         "hiragana": "こうみょう",
         "romaji": "koumyou",
         "type": "Adjective",
@@ -6290,7 +6261,7 @@ Kanji_n1 = [
     {
         "character": "隠す",
         "meaning": "hide",
-        "meaning2": "keep secret",
+        "meaning2": "secret",
         "hiragana": "かくす",
         "romaji": "kakusu",
         "type": "Verb",
@@ -6305,7 +6276,7 @@ Kanji_n1 = [
     {
         "character": "避",
         "meaning": "evade",
-        "meaning2": "avoid / ward off",
+        "meaning2": "avoid",
         "hiragana": "さ",
         "romaji": "sa",
         "type": "Verb",
@@ -6335,7 +6306,7 @@ Kanji_n1 = [
     {
         "character": "避難",
         "meaning": "evacuation",
-        "meaning2": "taking refuge",
+        "meaning2": None,
         "hiragana": "ひなん",
         "romaji": "hinan",
         "type": "Noun",
@@ -6363,24 +6334,9 @@ Kanji_n1 = [
         "mnemonic_meaning": "Threads dividing and getting tangled up."
     },
     {
-        "character": "紛らわしい",
-        "meaning": "confusing",
-        "meaning2": "misleading",
-        "hiragana": "まぎらわしい",
-        "romaji": "magirawashii",
-        "type": "Adjective",
-        "radicals": ["纟", "分", "言"],
-        "status_reading": 0,
-        "due_time_reading": None,
-        "status_meaning": 0,
-        "due_time_meaning": None,
-        "mnemonic_reading": "Magira-washy (magirawashii) confusing instructions.",
-        "mnemonic_meaning": "Lookalike details making choices confusing."
-    },
-    {
         "character": "繁栄",
         "meaning": "prosperity",
-        "meaning2": "flourishing",
+        "meaning2": None,
         "hiragana": "はんえい",
         "romaji": "hanei",
         "type": "Noun",
@@ -6395,7 +6351,7 @@ Kanji_n1 = [
     {
         "character": "錯覚",
         "meaning": "optical illusion",
-        "meaning2": "hallucination / delusion",
+        "meaning2": None,
         "hiragana": "さっかく",
         "romaji": "sakkaku",
         "type": "Noun",
@@ -6426,7 +6382,7 @@ Kanji_n1 = [
     {
         "character": "露骨",
         "meaning": "frank",
-        "meaning2": "blunt / explicit",
+        "meaning2": "blunt",
         "hiragana": "ろこつ",
         "romaji": "rokotsu",
         "type": "Adjective",
@@ -6441,7 +6397,7 @@ Kanji_n1 = [
     {
         "character": "崩壊",
         "meaning": "collapse",
-        "meaning2": "crumble / decay",
+        "meaning2": "crumble",
         "hiragana": "ほうかい",
         "romaji": "houkai",
         "type": "Noun",
@@ -6456,7 +6412,7 @@ Kanji_n1 = [
     {
         "character": "繊細",
         "meaning": "delicate",
-        "meaning2": "fine / sensitive",
+        "meaning2": "sensitive",
         "hiragana": "せんさい",
         "romaji": "sensai",
         "type": "Adjective",
@@ -6516,11 +6472,11 @@ Kanji_n1 = [
     {
         "character": "歪曲",
         "meaning": "distortion",
-        "meaning2": "falsification",
+        "meaning2": None,
         "hiragana": "わいきょく",
         "romaji": "waikyoku",
         "type": "Noun",
-        "radicals": ["不正", "曲"],
+        "radicals": ["不", "正", "曲"],
         "status_reading": 0,
         "due_time_reading": None,
         "status_meaning": 0,
@@ -6531,7 +6487,7 @@ Kanji_n1 = [
     {
         "character": "妥協",
         "meaning": "compromise",
-        "meaning2": "concession",
+        "meaning2": None,
         "hiragana": "だきょう",
         "romaji": "dakyou",
         "type": "Noun",
@@ -6546,7 +6502,7 @@ Kanji_n1 = [
     {
         "character": "凄惨",
         "meaning": "ghastly",
-        "meaning2": "tragic / gruesome",
+        "meaning2": "tragic",
         "hiragana": "せいさん",
         "romaji": "seisan",
         "type": "Adjective",
@@ -6561,7 +6517,7 @@ Kanji_n1 = [
     {
         "character": "脆弱",
         "meaning": "fragile",
-        "meaning2": "vulnerable / weak",
+        "meaning2": "weak",
         "hiragana": "ぜいじゃく",
         "romaji": "zeijaku",
         "type": "Adjective",
@@ -6591,7 +6547,7 @@ Kanji_n1 = [
     {
         "character": "懸念",
         "meaning": "concern",
-        "meaning2": "anxiety / misgiving",
+        "meaning2": "anxiety",
         "hiragana": "けねん",
         "romaji": "kenen",
         "type": "Noun",
@@ -6606,7 +6562,7 @@ Kanji_n1 = [
     {
         "character": "抑圧",
         "meaning": "suppression",
-        "meaning2": "oppression",
+        "meaning2": None,
         "hiragana": "よくあつ",
         "romaji": "yokuatsu",
         "type": "Noun",
@@ -6621,7 +6577,7 @@ Kanji_n1 = [
     {
         "character": "卓越",
         "meaning": "excellence",
-        "meaning2": "preeminence",
+        "meaning2": None,
         "hiragana": "たくえつ",
         "romaji": "takuetsu",
         "type": "Noun",
@@ -6636,7 +6592,7 @@ Kanji_n1 = [
     {
         "character": "嫌悪",
         "meaning": "disgust",
-        "meaning2": "hatred / aversion",
+        "meaning2": "hatred",
         "hiragana": "けんお",
         "romaji": "ken'o",
         "type": "Noun",
@@ -6651,7 +6607,7 @@ Kanji_n1 = [
     {
         "character": "苛酷",
         "meaning": "harsh",
-        "meaning2": "severe / rigorous",
+        "meaning2": "severe",
         "hiragana": "かこく",
         "romaji": "kakoku",
         "type": "Adjective",
@@ -6665,8 +6621,8 @@ Kanji_n1 = [
     },
     {
         "character": "不屈",
-        "meaning": "indomitable",
-        "meaning2": "unyielding",
+        "meaning2": None,
+        "meaning": "unyielding",
         "hiragana": "ふくつ",
         "romaji": "fukutsu",
         "type": "Adjective",
@@ -6681,7 +6637,7 @@ Kanji_n1 = [
     {
         "character": "侮辱",
         "meaning": "insult",
-        "meaning2": "contempt / affront",
+        "meaning2": "contempt",
         "hiragana": "ぶじょく",
         "romaji": "bujoku",
         "type": "Noun",
@@ -6696,7 +6652,7 @@ Kanji_n1 = [
     {
         "character": "傲慢",
         "meaning": "arrogance",
-        "meaning2": "haughtiness",
+        "meaning2": None,
         "hiragana": "ごうまん",
         "romaji": "gouman",
         "type": "Adjective",
@@ -6756,7 +6712,7 @@ Kanji_n1 = [
     {
         "character": "蹂躙",
         "meaning": "trampling",
-        "meaning2": "violation / overrun",
+        "meaning2": "violation",
         "hiragana": "じゅうりん",
         "romaji": "juurin",
         "type": "Noun",
@@ -6802,7 +6758,7 @@ Kanji_n1 = [
     {
         "character": "葛藤",
         "meaning": "conflict",
-        "meaning2": "complication / struggle",
+        "meaning2": "struggle",
         "hiragana": "かっとう",
         "romaji": "kattou",
         "type": "Noun",
@@ -6832,7 +6788,7 @@ Kanji_n1 = [
     {
         "character": "拘束",
         "meaning": "restriction",
-        "meaning2": "detention / restraint",
+        "meaning2": None,
         "hiragana": "こうそく",
         "romaji": "kousoku",
         "type": "Noun",
@@ -6847,7 +6803,7 @@ Kanji_n1 = [
     {
         "character": "誇張",
         "meaning": "exaggeration",
-        "meaning2": "overstatement",
+        "meaning2": None,
         "hiragana": "こちょう",
         "romaji": "kochou",
         "type": "Noun",
@@ -6862,7 +6818,7 @@ Kanji_n1 = [
     {
         "character": "剥奪",
         "meaning": "deprivation",
-        "meaning2": "divestment / stripping",
+        "meaning2": None,
         "hiragana": "はくだつ",
         "romaji": "hakudatsu",
         "type": "Noun",
@@ -6877,7 +6833,7 @@ Kanji_n1 = [
     {
         "character": "凌駕",
         "meaning": "surpass",
-        "meaning2": "outstrip / excel",
+        "meaning2": "excel",
         "hiragana": "りょうが",
         "romaji": "ryouga",
         "type": "Verb",
@@ -6892,7 +6848,7 @@ Kanji_n1 = [
     {
         "character": "抹殺",
         "meaning": "erasure",
-        "meaning2": "obliteration / liquidation",
+        "meaning2": "obliteration",
         "hiragana": "まっさつ",
         "romaji": "massatsu",
         "type": "Noun",
@@ -6907,7 +6863,7 @@ Kanji_n1 = [
     {
         "character": "捏造",
         "meaning": "fabrication",
-        "meaning2": "forgery / concoction",
+        "meaning2": "forgery",
         "hiragana": "ねつぞう",
         "romaji": "netsuzou",
         "type": "Noun",
@@ -6922,7 +6878,7 @@ Kanji_n1 = [
     {
         "character": "破綻",
         "meaning": "failure",
-        "meaning2": "collapse / breakdown",
+        "meaning2": "collapse",
         "hiragana": "はたん",
         "romaji": "hatan",
         "type": "Noun",
@@ -6937,7 +6893,7 @@ Kanji_n1 = [
     {
         "character": "莫大",
         "meaning": "enormous",
-        "meaning2": "immense / vast",
+        "meaning2": "immense",
         "hiragana": "ばくだい",
         "romaji": "bakudai",
         "type": "Adjective",
@@ -6982,7 +6938,7 @@ Kanji_n1 = [
     {
         "character": "蔓延",
         "meaning": "spread",
-        "meaning2": "rampancy / prevalence",
+        "meaning2": "rampancy",
         "hiragana": "まんえん",
         "romaji": "man'en",
         "type": "Noun",
@@ -6997,7 +6953,7 @@ Kanji_n1 = [
     {
         "character": "忌避",
         "meaning": "evasion",
-        "meaning2": "avoidance / shunning",
+        "meaning2": "avoidance",
         "hiragana": "きひ",
         "romaji": "kihi",
         "type": "Noun",
@@ -7012,7 +6968,7 @@ Kanji_n1 = [
     {
         "character": "乖離",
         "meaning": "divergence",
-        "meaning2": "estrangement / alienation",
+        "meaning2": None,
         "hiragana": "かいり",
         "romaji": "kairi",
         "type": "Noun",
@@ -7026,8 +6982,8 @@ Kanji_n1 = [
     },
     {
         "character": "糾弾",
-        "meaning": "denunciation",
-        "meaning2": "blame / censure",
+        "meaning2": None,
+        "meaning": "blame",
         "hiragana": "きゅうだん",
         "romaji": "kyuudan",
         "type": "Noun",
@@ -7042,7 +6998,7 @@ Kanji_n1 = [
     {
         "character": "威圧",
         "meaning": "coercion",
-        "meaning2": "intimidation",
+        "meaning2": None,
         "hiragana": "いあつ",
         "romaji": "iatsu",
         "type": "Noun",
@@ -7087,7 +7043,7 @@ Kanji_n1 = [
     {
         "character": "遮断",
         "meaning": "isolation",
-        "meaning2": "cut-off / interception",
+        "meaning2": None,
         "hiragana": "しゃだん",
         "romaji": "shadan",
         "type": "Noun",
@@ -7102,7 +7058,7 @@ Kanji_n1 = [
     {
         "character": "氾濫",
         "meaning": "overflow",
-        "meaning2": "flood / inundation",
+        "meaning2": "flood",
         "hiragana": "はんらん",
         "romaji": "hanran",
         "type": "Noun",
@@ -7117,7 +7073,7 @@ Kanji_n1 = [
     {
         "character": "希薄",
         "meaning": "thin",
-        "meaning2": "dilute / rare",
+        "meaning2": "dilute",
         "hiragana": "きはく",
         "romaji": "kihaku",
         "type": "Adjective",
@@ -7132,7 +7088,7 @@ Kanji_n1 = [
     {
         "character": "漂白",
         "meaning": "bleaching",
-        "meaning2": "decolorization",
+        "meaning2": None,
         "hiragana": "ひょうはく",
         "romaji": "hyouhaku",
         "type": "Noun",
@@ -7162,7 +7118,7 @@ Kanji_n1 = [
     {
         "character": "搾取",
         "meaning": "exploitation",
-        "meaning2": "squeezing",
+        "meaning2": None,
         "hiragana": "さくしゅ",
         "romaji": "sakushu",
         "type": "Noun",
@@ -7178,7 +7134,7 @@ Kanji_n1 = [
     {
         "character": "葛藤",
         "meaning": "conflict",
-        "meaning2": "complication / struggle",
+        "meaning2": "struggle",
         "hiragana": "かっとう",
         "romaji": "kattou",
         "type": "Noun",
@@ -7208,7 +7164,7 @@ Kanji_n1 = [
     {
         "character": "拘束",
         "meaning": "restriction",
-        "meaning2": "detention / restraint",
+        "meaning2": None,
         "hiragana": "こうそく",
         "romaji": "kousoku",
         "type": "Noun",
@@ -7223,7 +7179,7 @@ Kanji_n1 = [
     {
         "character": "誇張",
         "meaning": "exaggeration",
-        "meaning2": "overstatement",
+        "meaning2": None,
         "hiragana": "こちょう",
         "romaji": "kochou",
         "type": "Noun",
@@ -7238,7 +7194,7 @@ Kanji_n1 = [
     {
         "character": "剥奪",
         "meaning": "deprivation",
-        "meaning2": "divestment / stripping",
+        "meaning2": None,
         "hiragana": "はくだつ",
         "romaji": "hakudatsu",
         "type": "Noun",
@@ -7253,7 +7209,7 @@ Kanji_n1 = [
     {
         "character": "凌駕",
         "meaning": "surpass",
-        "meaning2": "outstrip / excel",
+        "meaning2": "excel",
         "hiragana": "りょうが",
         "romaji": "ryouga",
         "type": "Verb",
@@ -7268,7 +7224,7 @@ Kanji_n1 = [
     {
         "character": "抹殺",
         "meaning": "erasure",
-        "meaning2": "obliteration / liquidation",
+        "meaning2": None,
         "hiragana": "まっさつ",
         "romaji": "massatsu",
         "type": "Noun",
@@ -7283,7 +7239,7 @@ Kanji_n1 = [
     {
         "character": "捏造",
         "meaning": "fabrication",
-        "meaning2": "forgery / concoction",
+        "meaning2": "forgery",
         "hiragana": "ねつぞう",
         "romaji": "netsuzou",
         "type": "Noun",
@@ -7298,7 +7254,7 @@ Kanji_n1 = [
     {
         "character": "破綻",
         "meaning": "failure",
-        "meaning2": "collapse / breakdown",
+        "meaning2": "collapse",
         "hiragana": "はたん",
         "romaji": "hatan",
         "type": "Noun",
@@ -7313,7 +7269,7 @@ Kanji_n1 = [
     {
         "character": "莫大",
         "meaning": "enormous",
-        "meaning2": "immense / vast",
+        "meaning2": "vast",
         "hiragana": "ばくだい",
         "romaji": "bakudai",
         "type": "Adjective",
@@ -7358,7 +7314,7 @@ Kanji_n1 = [
     {
         "character": "蔓延",
         "meaning": "spread",
-        "meaning2": "rampancy / prevalence",
+        "meaning2": None,
         "hiragana": "まんえん",
         "romaji": "man'en",
         "type": "Noun",
@@ -7373,7 +7329,7 @@ Kanji_n1 = [
     {
         "character": "忌避",
         "meaning": "evasion",
-        "meaning2": "avoidance / shunning",
+        "meaning2": "avoidance",
         "hiragana": "きひ",
         "romaji": "kihi",
         "type": "Noun",
@@ -7388,7 +7344,7 @@ Kanji_n1 = [
     {
         "character": "乖離",
         "meaning": "divergence",
-        "meaning2": "estrangement / alienation",
+        "meaning2":None,
         "hiragana": "かいり",
         "romaji": "kairi",
         "type": "Noun",
@@ -7402,8 +7358,8 @@ Kanji_n1 = [
     },
     {
         "character": "糾弾",
-        "meaning": "denunciation",
-        "meaning2": "blame / censure",
+        "meaning2": None,
+        "meaning": "blame",
         "hiragana": "きゅうだん",
         "romaji": "kyuudan",
         "type": "Noun",
@@ -7463,7 +7419,7 @@ Kanji_n1 = [
     {
         "character": "遮断",
         "meaning": "isolation",
-        "meaning2": "cut-off / interception",
+        "meaning2": "cut-off",
         "hiragana": "しゃだん",
         "romaji": "shadan",
         "type": "Noun",
@@ -7478,7 +7434,7 @@ Kanji_n1 = [
     {
         "character": "氾濫",
         "meaning": "overflow",
-        "meaning2": "flood / inundation",
+        "meaning2": "flood",
         "hiragana": "はんらん",
         "romaji": "hanran",
         "type": "Noun",
@@ -7493,7 +7449,7 @@ Kanji_n1 = [
     {
         "character": "希薄",
         "meaning": "thin",
-        "meaning2": "dilute / rare",
+        "meaning2": None,
         "hiragana": "きはく",
         "romaji": "kihaku",
         "type": "Adjective",
@@ -7508,7 +7464,7 @@ Kanji_n1 = [
     {
         "character": "漂白",
         "meaning": "bleaching",
-        "meaning2": "decolorization",
+        "meaning2": None,
         "hiragana": "ひょうはく",
         "romaji": "hyouhaku",
         "type": "Noun",
@@ -7538,7 +7494,7 @@ Kanji_n1 = [
     {
         "character": "搾取",
         "meaning": "exploitation",
-        "meaning2": "squeezing",
+        "meaning2": None,
         "hiragana": "さくしゅ",
         "romaji": "sakushu",
         "type": "Noun",

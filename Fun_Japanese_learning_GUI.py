@@ -10,7 +10,13 @@ import jaconv
 import datetime as dt
 import Character_Dictionary as CD
 
+hiragana = Image.open("hiragana.png")
+hiragana_d = Image.open("hiragana_d.png")
+hiragana_image = ctk.CTkImage(size = (500,698), light_image=hiragana, dark_image=hiragana_d)
 
+katakana = Image.open("katakana.png")
+katakana_d = Image.open("katakana_d.png")
+katakana_image = ctk.CTkImage(size = (500,698), light_image=katakana, dark_image=katakana_d)
 
 
 with open("kradfile-3.6.2.json", "r", encoding="utf-8") as f:
@@ -30,7 +36,15 @@ window.title("Japanese Character Learning")
 window.geometry("810x600")
 ctk.set_appearance_mode("Light")
 
+def switchk():
+    if ext.mode == "D":
+        ctk.set_appearance_mode("Dark")
+        ext.mode = "D"
+    else:
+        ctk.set_appearance_mode("Light")
+        ext.mode = "L"
 
+switchk()
 
 
 
@@ -160,6 +174,11 @@ mne_mean_entry = None
 ext_1_view = None
 ext_2_view = None
 ext_3_view = None
+n_5_go = None
+n_4_go = None
+n_3_go = None
+n_2_go = None
+n_1_go = None
 fake_sn = 0
 index = None
 del_button_1 = None
@@ -203,12 +222,16 @@ kai_textr = None
 pic_label = None
 pic = None
 pic_add = None
+cover_time = None
+kai_picture = None
+deckc = None
+cover = None
 
 
 def check():
     global checker
     ext.today = dt.date.today().day
-    if ext.last_today < ext.today:
+    if ext.last_today != ext.today:
         ext.last_today = ext.today
         k.today = 0
     checker = window.after(60000,check)   
@@ -222,9 +245,8 @@ coolfont = "Matcha Mint"
 main_frame = ctk.CTkFrame(window,fg_color=linen, border_color=brown, border_width=15)
 main_frame.place(relx = 0.5, rely =0.5, relwidth =1.005, relheight = 1.005, anchor = ctk.CENTER)
 
-cover = ctk.CTkFrame(window, fg_color=linen, border_color=brown, border_width=15)
-cover.place(relx = 0.5, rely =0.5, relwidth =1.005, relheight = 1.005, anchor = ctk.CENTER)
-cover.place_forget()
+
+
 
 
 
@@ -341,80 +363,132 @@ def side_bar_info():
 
 
 def about():
+    global cover
     side_bar_info()
 
     about_scroll = ctk.CTkScrollableFrame(main_frame,fg_color = linen,scrollbar_button_hover_color=dlinen)
     about_scroll.place(relx = .59,rely = .55,relwidth = .75, relheight = .8 , anchor = ctk.CENTER)
 
+    window.update()
+
     about_title = ctk.CTkLabel(main_frame, fg_color = pink, text_color=cream,text = "About", justify = "center", font = (coolfont, 30),corner_radius=10)
     about_title.place(relx = .59, rely = .1, relwidth = .75, relheight = .1, anchor = ctk.CENTER )
+
+    window.update()
 
     about = ctk.CTkFrame(about_scroll, fg_color = linen,border_color=dpink, border_width=0 )
     about.pack(padx = 5, pady = 5, fill = "x", ipady = 5)
 
+    window.update()
+
     aboutt = ctk.CTkLabel(about,wraplength = 585,text_color=pink, fg_color = linen,text = "This app is designed to help you master hiragana, katakana and kanji through interactive practice. The personal helpers will guide you through the app and provide hints and helpful mnemonics when neccesary! Utilization of this app on a daily basis will help you read Japanese like a PRO!", font = (coolfont,25))
     aboutt.pack(pady = 10)
 
+    window.update()
+
     divida = ctk.CTkLabel(about_scroll, fg_color = linen, text = "")
     divida.pack( fill = "x", ipady = 1)
+
+    window.update()
 
     whatisjlpt = ctk.CTkLabel(about_scroll,wraplength = 585,text_color=ddpink, fg_color = linen,text = "What is JLPT?", font = (coolfont,30),corner_radius=10)
     whatisjlpt.pack(padx = 5, pady = 5, fill = "x", ipady = 5)
 
+    window.update()
+
     jlpt = ctk.CTkFrame(about_scroll, fg_color = linen)
     jlpt.pack(padx = 5, pady = 5, fill = "x", ipady = 5)
+
+    window.update()
 
     jlptt = ctk.CTkLabel(jlpt,wraplength = 585,text_color=pink, fg_color = linen,text = "The Japanese Language Proficiency Test (JLPT) is divided into five levels—ranging from N5 (beginner) to N1 (advanced)—to help learners systematically measure their progress. Starting at N5, you focus on foundational Japanese, mastering basic grammar, everyday expressions, and around 100 essential Kanji. As you move up through N4 and N3, you build confidence with intermediate grammar, everyday conversations, and expanded vocabulary. Finally, N2 and N1 cover advanced reading, complex media, and fluent comprehension needed for professional and academic settings.(Go to the kanji data page and you'll see decks named after the JLPT levels!)", font = (coolfont,25))
     jlptt.pack(pady = 10)
 
+    window.update()
+
     divida = ctk.CTkLabel(about_scroll, fg_color = linen, text = "")
     divida.pack( fill = "x", ipady = 1)
+
+    window.update()
 
     hira = ctk.CTkFrame(about_scroll, fg_color = linen)
     hira.pack(padx = 5, pady = 5, fill = "x", ipady = 5)
 
+    window.update()
+
     datasheet = ctk.CTkLabel(hira,wraplength = 585,text_color=ddpink, fg_color = linen,text = "Hiragana guide", font = (coolfont, 30))
     datasheet.pack(pady = 10)
+
+    window.update()
     
-    hiraa = ctk.CTkLabel(hira,wraplength = 585,text_color=pink, fg_color = linen,image = ext.hiragana_image, text = "")
+    hiraa = ctk.CTkLabel(hira,wraplength = 585,text_color=pink, fg_color = linen,image = hiragana_image, text = "")
     hiraa.pack(pady = 10, fill = "x")
+
+    window.update()
 
     hiraaa = ctk.CTkLabel(hira,wraplength = 585,text_color=pink, fg_color = linen,text = "Hiragana, the foundational Japanese writing system used for native words, grammar particles, and verb endings. This essential phonetic alphabet features core character columns ranging from simple vowel sounds like あ (a) to consonant blends like ま (ma) and ら (ra). To expand your expressive range, Hiragana also incorporates dakuten (voicing marks like ゛ that turn k sounds into g or s into z) and handakuten (semi-voicing circles like ゜ that turn h sounds into p), alongside small combination characters for glides. Mastering these building blocks is your first major step toward reading and writing fluently in Japanese!", font = (coolfont, 20))
     hiraaa.pack(pady = 10)
+
+    window.update()
     
     divida = ctk.CTkLabel(about_scroll, fg_color = linen, text = "")
     divida.pack( fill = "x", ipady = 1)
+
+    window.update()
 
     kana = ctk.CTkFrame(about_scroll, fg_color = linen)
     kana.pack(padx = 5, pady = 5, fill = "x", ipady = 5)
 
+    window.update()
+
     datasheet = ctk.CTkLabel(kana,wraplength = 585,text_color=ddpink, fg_color = linen,text = "Katakana guide", font = (coolfont, 30))
     datasheet.pack(pady = 10)
 
-    kanaa = ctk.CTkLabel(kana,wraplength = 585,text_color=pink, fg_color = linen,image = ext.katakana_image, text = "")
+    window.update()
+
+    kanaa = ctk.CTkLabel(kana,wraplength = 585,text_color=pink, fg_color = linen,image = katakana_image, text = "")
     kanaa.pack(pady = 10, fill = "x")
+
+    window.update()
 
     kanaaa = ctk.CTkLabel(kana,wraplength = 585,text_color=pink, fg_color = linen,text = "Katakana, the dynamic script used primarily for foreign loanwords, technical terms, scientific names, and emphasis in modern Japanese! Just like Hiragana, Katakana represents every basic phonetic sound—from simple vowels like ア (a) to consonant rows like カ (ka), サ (sa), and タ (ta). It uses angular, sharp strokes and follows the exact same pronunciation rules as Hiragana, including dakuten (voicing marks like ゛ that transform ka into ga or sa into za) and handakuten (p-dots like ゜ that turn ha into pa). Learning Katakana opens up your ability to read borrowed English words, menus, signage, and brand names across Japan!", font = (coolfont, 20))
     kanaaa.pack(pady = 10)
 
+    window.update()
+
     divida = ctk.CTkLabel(about_scroll, fg_color = linen, text = "")
     divida.pack( fill = "x", ipady = 1)
+
+    window.update()
         
     kanji = ctk.CTkFrame(about_scroll, fg_color = linen)
     kanji.pack(padx = 5, pady = 5, fill = "x", ipady = 5)
 
+    window.update()
+
     datasheet = ctk.CTkLabel(kanji,wraplength = 585,text_color=ddpink, fg_color = linen,text = "Kanji guide", font = (coolfont, 30))
     datasheet.pack(pady = 10)
 
+    window.update()
+
     kanaaa = ctk.CTkLabel(kanji,wraplength = 585,text_color=pink, fg_color = linen,text = "Welcome to Kanji, the visually rich logographic characters adapted from Chinese that form the backbone of the Japanese writing system! Unlike Hiragana and Katakana, which represent individual phonetic sounds, each Kanji character carries its own unique meaning, concept, and multiple readings—typically divided into *Onyomi* (Chinese-derived readings) and *Kunyomi* (native Japanese readings). Combined with Kana to indicate grammatical inflections and structure, Kanji allows you to quickly recognize words at a glance, expand your vocabulary rapidly, and unlock a deeper understanding of written Japanese across signs, books, and everyday life!", font = (coolfont, 20))
     kanaaa.pack(pady = 10)
+
+    window.update()
 
 
     credits = ctk.CTkFrame(about_scroll, fg_color = linen)
     credits.pack(padx = 5, pady = 5, fill = "x", ipady = 20)
 
+    window.update()
+
     creadit = ctk.CTkLabel(credits,wraplength = 585,text_color=dpink, fg_color = linen,font = (coolfont,15), text = "Created with passion by ugo_ez. \nBuilt using Python, CustomTkinter, and a lot of suga suga suga to help make mastering Japanese fun and accessible.")
     creadit.pack(pady = 10, fill = "x")
+
+    window.update()
+    cover.configure(image=None, text="")
+    cover.active_pil_image = None
+    cover.update_idletasks()
 
 def user_s():
     side_bar_info()
@@ -535,13 +609,13 @@ def kana_mid():
     ghost_text_text.place(relx = .485, rely = .5 , relwidth = 1.1, relheight = 1.1, anchor = ctk.CENTER)
 
     kana_mcq = ctk.CTkButton(main_frame, fg_color=cream, border_color=brown, border_width=5, corner_radius=10, 
-                            text="Multiple\n Choice", text_color=dgrey, hover_color=dcream, font=(coolfont, 30), command=lambda: (indicator(page = kana_m), kap.load_new_deck(k_target_l=k_target_l,k_one=k_one,k_two=k_two,k_three=k_three,k_four=k_four, k_target_lt=k_target_lt, k_romaji=k_romaji), side_label(page=kana_m)))
+                            text="Multiple\n Choice", text_color=dgrey, hover_color=dcream, font=(coolfont, 30), command=lambda: (indicator(page = kana_m), kap.load_new_deck(k_target_l=k_target_l,k_one=k_one,k_two=k_two,k_three=k_three,k_four=k_four, k_target_lt=k_target_lt, k_romaji=k_romaji, indicator=indicator, finished=finished), side_label(page=kana_m)))
     kana_mcq.place(relx = 0.58, rely = .6, relwidth = .3, relheight = .2, anchor = ctk.CENTER )
     kana_mcq_label = ctk.CTkLabel(main_frame,fg_color=linen, text= "Easier. So I\nreccomend for \nbegginers", text_color=dgrey, font=(coolfont,17, "italic"))
     kana_mcq_label.place(relx = 0.76, rely = .52, relwidth = .2, relheight = .17)
     
     kana_text = ctk.CTkButton(main_frame, fg_color=cream, border_color=dgrey, border_width=5, corner_radius=10, 
-                                   text="Text\n Answers", text_color=brown, hover_color=dcream, font=(coolfont, 30), command = lambda: (indicator(page = kana_t), kap.load_new_deck(k_target_l=k_target_l,k_one=k_one,k_two=k_two,k_three=k_three,k_four=k_four, k_target_lt=k_target_lt, k_romaji=k_romaji),side_label(page=kana_t)))
+                                   text="Text\n Answers", text_color=brown, hover_color=dcream, font=(coolfont, 30), command = lambda: (indicator(page = kana_t), kap.load_new_deck(k_target_l=k_target_l,k_one=k_one,k_two=k_two,k_three=k_three,k_four=k_four, k_target_lt=k_target_lt, k_romaji=k_romaji, indicator=indicator, finished=finished),side_label(page=kana_t)))
     kana_text.place(relx = 0.58, rely = .84, relwidth = .3, relheight = .2, anchor = ctk.CENTER )
     kana_text_label = ctk.CTkLabel(main_frame,fg_color=linen, text= "Harder.\n So requires \nsome \nmastery", text_color=dgrey, font=(coolfont,18, "italic"))
     kana_text_label.place(relx = 0.76, rely = .75, relwidth = .22, relheight = .17)
@@ -580,7 +654,7 @@ def kanji_mid():
     frame = ctk.CTkFrame(kai_text, fg_color=pink)
     frame.place(relx = .55, rely = .5 , relwidth = .8, relheight = .87, anchor = ctk.CENTER)
         
-    kai_text_text = ctk.CTkLabel(frame, fg_color=pink,text_color=cream, wraplength = 600, font = (coolfont,17), text = "Hi there! Names 怪獣 (Kaiju) and we're gonna be learning kanji together!! To learn new kanji or edit/view decks press that edit data button im standing on! To review previosly learnt kanji choose your deck then press the multiple choice or text answer button! Im so excited to embark on this journey with you, c'mon lets get goin!")
+    kai_text_text = ctk.CTkLabel(frame, fg_color=special__circumstance,text_color=cream, wraplength = 600, font = (coolfont,17), text = "Hi there! Names 怪獣 (Kaiju) and we're gonna be learning kanji together!! To learn new kanji or edit/view decks press that edit data button im standing on! To review previosly learnt kanji choose your deck then press the multiple choice or text answer button! Im so excited to embark on this journey with you, c'mon lets get goin!")
     kai_text_text.place(relx = .485, rely = .5 , relwidth = 1.1, relheight = 1.1, anchor = ctk.CENTER)
 
     def add_values():
@@ -593,6 +667,7 @@ def kanji_mid():
             loaded.append(ext.title2)
         if ext.ext3 == "N":
             loaded.append(ext.title3)
+
 
         options.configure(values = loaded)
 
@@ -924,9 +999,25 @@ def finished():
     ext.page = 67
     side_bar()
 
+    if ext.rn == "":
+        finished_pic =  ctk.CTkLabel(main_frame, fg_color = linen, image = ext.no_more_image, text = "")
+        finished_pic.place(rely=0.5, relx=0.565,relwidth = 0.8, relheight= 0.85, anchor = ctk.CENTER)
+        if ext.mode == "D":
+                    finished_pic.active_pil_image = ext.no_more_image._dark_image
+        else:
+                    finished_pic.active_pil_image = ext.no_more_image._light_image
+
+        finished_button = ctk.CTkButton(main_frame,fg_color = linen, border_color=dlinen, border_width=3,hover_color=dlinen, text = "Edit Page",text_color=ddlinen, font=(coolfont,30), command = lambda: indicator(edit))
+        finished_button.place(relx = .35,rely = .82,relwidth = .3, relheight = .2, anchor = ctk.CENTER)
+        
+        setting_button = ctk.CTkButton(main_frame,fg_color = linen, border_color=dlinen, border_width=3,hover_color=dlinen, text = "Delete Deck",text_color=ddlinen, font=(coolfont,30), command = lambda: indicator(delete_deck))
+        setting_button.place(relx = .35,rely = .6,relwidth = .3, relheight = .2, anchor = ctk.CENTER)
+
+
     if ext.rn == "kai":
         finished_pic =  ctk.CTkLabel(main_frame, fg_color = linen, image = ext.kai_finished_image, text = "")
         finished_pic.place(rely=0.5, relx=0.565,relwidth = 0.8, relheight= 0.85, anchor = ctk.CENTER)
+        ext.rn = ""
         if ext.mode == "D":
             finished_pic.active_pil_image = ext.kai_finished_image._dark_image
         else:
@@ -937,6 +1028,7 @@ def finished():
     if ext.rn == "edit":
         finished_pic =  ctk.CTkLabel(main_frame, fg_color = linen, image = ext.limit_image, text = "")
         finished_pic.place(rely=0.5, relx=0.565,relwidth = 0.8, relheight= 0.85, anchor = ctk.CENTER)
+        ext.rn = ""
         if ext.mode == "D":
             finished_pic.active_pil_image = ext.limit_image._dark_image
         else:
@@ -1091,6 +1183,13 @@ def edit():
     delete_button.place(relx=.47, rely=.37, relheight = .072, relwidth=.2, anchor = ctk.CENTER)
 
     title = None
+    if ext.ext1 == "Y":
+        ext_1_go.configure(state = "disabled")
+    if ext.ext2 == "Y":
+            ext_2_go.configure(state = "disabled")
+    if ext.ext3 == "Y":
+            ext_3_go.configure(state = "disabled")
+
 
 
 def learn_flash():
@@ -1107,36 +1206,36 @@ def learn_flash():
     character.place(relx=.25,rely=.25,relwidth=.45,relheight=.45, anchor = ctk.CENTER)
 
     info = ctk.CTkLabel(back, fg_color = bpink, font=(coolfont,18), text_color=dpink, justify = "left", anchor = "nw")
-    info.place(relx=.73,rely=.25,relwidth=.49,relheight=.43, anchor = ctk.CENTER)
+    info.place(relx=.735,rely=.25,relwidth=.51,relheight=.43, anchor = ctk.CENTER)
 
     radic = ctk.CTkLabel(back, fg_color=bpink, font=(coolfont,25), text_color=dpink, anchor="n")
     radic.place(relx=.73, rely=.34, relwidth = .48, relheight = .31, anchor = ctk.CENTER)
 
-    radica = ctk.CTkLabel(back, fg_color=bpink, font=(coolfont,70), text_color=dpink,)
+    radica = ctk.CTkLabel(back, fg_color=bpink, font=(coolfont,45), text_color=dpink,wraplength=380)
     radica.place(relx=.73, rely=.35, relwidth = .48, relheight = .23, anchor = ctk.CENTER)
 
     mnemonic = ctk.CTkLabel(back, fg_color = pink, border_width=2,border_color=cream,font=(coolfont,20), text_color=cream,wraplength =600)
     mnemonic.place(relx=.5,rely=.74,relwidth=.96,relheight=.45, anchor = ctk.CENTER)
 
     c1 = ctk.CTkButton(main_frame,hover_color=dpink, fg_color=pink, state="disabled" ,text_color_disabled=bpink, font = (coolfont,27), text = "", border_color=cream, border_width=2,command=lambda: k.update_learn(c1,0,c1,c2,c3,c4,c5,character,info,radica,mnemonic))
-    c1.place(relx=.41,rely=.93, relwidth = .07, relheight = .07, anchor = ctk.CENTER)
+    c1.place(relx=.35,rely=.93, relwidth = .1, relheight = .07, anchor = ctk.CENTER)
 
     c2 = ctk.CTkButton(main_frame,hover_color=dpink, fg_color=pink, text_color_disabled=bpink, font = (coolfont,27), border_color=cream,  text = "",border_width=2,command=lambda: k.update_learn(c2,1,c1,c2,c3,c4,c5,character,info,radica,mnemonic))
-    c2.place(relx=.49,rely=.93, relwidth = .07, relheight = .07, anchor = ctk.CENTER)
+    c2.place(relx=.46,rely=.93, relwidth = .1, relheight = .07, anchor = ctk.CENTER)
 
     c3 = ctk.CTkButton(main_frame,hover_color=dpink, fg_color=pink, text_color_disabled=bpink, font = (coolfont,27), border_color=cream, border_width=2,  text = "",command=lambda: k.update_learn(c3,2,c1,c2,c3,c4,c5,character,info,radica,mnemonic))
-    c3.place(relx=.57,rely=.93, relwidth = .07, relheight = .07, anchor = ctk.CENTER)
+    c3.place(relx=.57,rely=.93, relwidth = .1, relheight = .07, anchor = ctk.CENTER)
 
     c4 = ctk.CTkButton(main_frame,hover_color=dpink, fg_color=pink, text_color_disabled=bpink, font = (coolfont,27), border_color=cream, border_width=2, text = "", command=lambda: k.update_learn(c4,3,c1,c2,c3,c4,c5,character,info,radica,mnemonic))
-    c4.place(relx=.65,rely=.93, relwidth = .07, relheight = .07, anchor = ctk.CENTER)
+    c4.place(relx=.68,rely=.93, relwidth = .1, relheight = .07, anchor = ctk.CENTER)
 
     c5 = ctk.CTkButton(main_frame,hover_color=dpink, fg_color=pink, text_color_disabled=bpink, font = (coolfont,27), border_color=cream, border_width=2, text = "", command=lambda: k.update_learn(c5,4,c1,c2,c3,c4,c5,character,info,radica,mnemonic))
-    c5.place(relx=.73,rely=.93, relwidth = .07, relheight = .07, anchor = ctk.CENTER)
+    c5.place(relx=.79,rely=.93, relwidth = .1, relheight = .07, anchor = ctk.CENTER)
 
     
 
     done = ctk.CTkButton(main_frame, fg_color=dpink, text = "Finish", hover_color=ddpink,font = (coolfont, 19), command=lambda: (indicator(page = radical_build), k.radical_show(target, assemble, choices,b1,b2,b3,b4,b5,b6,b7,b8)))
-    done.place(relx=.9,rely=.93, relwidth = .12, relheight = .07, anchor = ctk.CENTER)
+    done.place(relx=.91,rely=.93, relwidth = .12, relheight = .07, anchor = ctk.CENTER)
 
 def radical_build():
 
@@ -1152,7 +1251,7 @@ def radical_build():
     target = ctk.CTkLabel(back, fg_color=pink, border_color=dpink,border_width=4, font = (coolfont,40), corner_radius=5,text_color = cream)
     target.place(relx=.5, rely = .12,relwidth = .8, relheight = .17, anchor = ctk.CENTER)
 
-    assemble = ctk.CTkLabel(back, fg_color=dpink, border_width=0,border_color=cream,  font=(coolfont,30), text_color=cream, corner_radius=5, text = "Current Selection: ")
+    assemble = ctk.CTkLabel(back, fg_color=dpink, border_width=0,border_color=cream,  font=(coolfont,30), text_color=cream, corner_radius=5, text = "Current Selection: ", wraplength = 600)
     assemble.place(relx=.5, rely = .34,relwidth = .9, relheight = .23, anchor = ctk.CENTER)
 
     choices = ctk.CTkFrame(back, fg_color=dpink, border_color=cream, border_width=2)
@@ -1247,7 +1346,7 @@ def view():
 
     side_bar()
 
-    view_frame = ctk.CTkScrollableFrame(main_frame,fg_color=bpink,border_color=pink, border_width=2,scrollbar_button_color=pink, scrollbar_button_hover_color=dpink)
+    view_frame = ctk.CTkScrollableFrame(main_frame,fg_color=bpink,border_color=pink, border_width=2,scrollbar_button_color=dpink, scrollbar_button_hover_color=dpink)
     view_frame.place(relx = .565, rely= .6, relwidth = .81, relheight = .72, anchor = ctk.CENTER)
 
     organize = ctk.CTkFrame(main_frame, fg_color=linen)
@@ -1293,7 +1392,7 @@ def view():
     back.place(relx = .565, rely = .08, relwidth = .25, relheight = .07, anchor = ctk.CENTER)
 
 def view_packing(card, serial,index):
-    first = ctk.CTkLabel(view_frame, fg_color=pink, border_color=cream,border_width=0)
+    first = ctk.CTkLabel(view_frame, fg_color=dpink, border_color=cream,border_width=0)
     first.pack(padx = 5, pady = 5, fill = "x", ipady=20)
 
     if k.current_deck == "n_5" or k.current_deck == "n_4" or k.current_deck == "n_3" or k.current_deck == "n_2" or k.current_deck == "n_1":
@@ -1332,6 +1431,12 @@ def view_packing(card, serial,index):
 def add_new_deck():
     global title_deck,done,pic,pic_label
     side_bar()
+    ext.rn = ""
+
+    if ext.ext1 == "N" and ext.ext2 == "N" and ext.ext3 == "N":
+        indicator(finished)
+        return
+
     back = ctk.CTkFrame(main_frame, fg_color = bpink, corner_radius=5, border_width=5,border_color=dpink)
     back.place(relx = .565, rely=.54, relwidth = .81, relheight = .84, anchor = ctk.CENTER)
 
@@ -1397,17 +1502,17 @@ def add_new_cards():
         add_card.place(relx = .565, rely = .93, relwidth = .4, relheight = .07, anchor = ctk.CENTER)
 
     else:
-        update = ctk.CTkButton(main_frame, fg_color = pink, font = (coolfont, 20), text = "Update Card", command=lambda: update_but(),text_color=cream)
+        update = ctk.CTkButton(main_frame, fg_color = pink, font = (coolfont, 20), text = "Update Card", command=lambda: update_but(),text_color=cream,hover_color=dpink)
         update.place(relx = .415, rely = .93, relwidth = .3, relheight = .07, anchor = ctk.CENTER)
-        delete = ctk.CTkButton(main_frame,fg_color=dpink, font = (coolfont, 20),text = "Delete Card", command=lambda: delete_button(),text_color=cream)
+        delete = ctk.CTkButton(main_frame,fg_color=dpink, font = (coolfont, 20),text = "Delete Card", command=lambda: delete_button(),text_color=cream,hover_color=ddpink)
         delete.place(relx = .715, rely = .93, relwidth = .2, relheight = .07, anchor = ctk.CENTER)
 
 
-    back = ctk.CTkButton(main_frame, fg_color=pink, font=(coolfont, 15), text = "Back to Data Page", hover_color=dpink, command = lambda: indicator(edit),text_color=cream)
+    back = ctk.CTkButton(main_frame, fg_color=pink, font=(coolfont, 15), text = "Back to Data Page", hover_color=dpink, command = lambda:(deck_check(), indicator(edit)),text_color=cream)
     back.place(relx = .565, rely = .07, relwidth = .25, relheight = .07, anchor = ctk.CENTER)
 
 def delete_deck():
-    global del_button_1, del_button_2, del_button_3
+    global del_button_1, del_button_2, del_button_3,kai_picture
     side_bar()
 
     delete_label = ctk.CTkLabel(main_frame, fg_color = bpink, border_width=3, border_color=ddpink,text = "")
@@ -1522,7 +1627,7 @@ def whackaa():
     ninebynine()
 
     
-start_up()
+kanji_mid()
 
 def switch():
     if theme.get() == 1:
@@ -1531,6 +1636,27 @@ def switch():
     else:
         ctk.set_appearance_mode("Light")
         ext.mode = "L"
+
+def deck_check():
+    global deck,deckc
+
+    if deck == []:
+                if deckc == "1":
+                    ext.deck_n["ext_1"] = []
+                    ext.title1 ="Empty deck"
+                    ext.ext1 = "Y"
+                if deckc == "2":
+                    ext.deck_n["ext_2"] = []
+                    ext.title2 ="Empty deck"
+                    ext.ext2 = "Y"
+                if deckc == "3":
+                    ext.deck_n["ext_3"] = []
+                    ext.title3 ="Empty deck"
+                    ext.ext3 = "Y"
+
+    print(deck)
+    print(deckc)
+
 
 def add_deck_rev():
     global options
@@ -1584,7 +1710,7 @@ def DELETE_BUTTUN_FUNC_p1(num,extt):
             ext.title2 ="Empty deck"
             ext.ext2 = "Y"
         if extt == 3:
-            ext.deck_n["ext_2"] = []
+            ext.deck_n["ext_3"] = []
             ext.title3 ="Empty deck"
             ext.ext3 = "Y"
 
@@ -1648,36 +1774,45 @@ def threebythree(text1,text2,text3,text4,text5,text6,text7,text8,text9,text1_5,t
 
 def continue_view(chosen_deck):
     global loading
-    if not chosen_deck:
+    if not chosen_deck or loading:
         return
 
-    bottom_pos = view_frame._scrollbar.get()[1]
-    
-    if bottom_pos > 0.85 and not loading:
-        nextbatch(chosen_deck)
-        loading = True
+    try:
+        _, bottom_pos = view_frame._scrollbar.get()
+    except Exception as e:
+        return
 
-    window.after(300, idk_why_i_had_to_make_this_a_function)
+    print(bottom_pos)
+    if bottom_pos > 0.85:
+        loading = True
+        nextbatch(chosen_deck)
 
 def idk_why_i_had_to_make_this_a_function():
     global loading
     loading = False
 
 def nextbatch(chosen_deck):
-    global serial,amount
-    deck = ext.deck_n[chosen_deck]
-
-    amount = serial + 8 
-
-    for card in deck[serial-1:]:
-        if serial >= amount:
-            break
+    global serial, amount, loading
+    try:
+        if isinstance(chosen_deck, str) and chosen_deck in ext.deck_n:
+            deck = ext.deck_n[chosen_deck]
         else:
-            view_packing(card, serial,index)
+            deck = chosen_deck
+
+        start_idx = serial - 1
+        amount = serial + 8
+
+        for offset, card in enumerate(deck[start_idx:]):
+            if serial >= amount:
+                break
+            index = start_idx + offset
+            view_packing(card, serial, index)
             serial += 1
+    finally:
+        loading = False
 
 def update_but():
-    global deck, character_entry, meaning_entry, meaning2_entry, romaji_entry, mne_read_entry, mne_mean_entry,index
+    global deck, character_entry, meaning_entry, meaning2_entry, romaji_entry, mne_read_entry, mne_mean_entry,index,deckc
     
     character = character_entry.get().strip()
     if character == "":
@@ -1732,7 +1867,13 @@ def update_but():
                 "mnemonic_reading": mne_read,
                 "mnemonic_meaning": mne_mean}
 
-    deck[index] = new_dict
+    
+    if deckc == "1":
+        CD.Extra_1[index] = new_dict
+    if deckc == "2":
+            CD.Extra_2[index] = new_dict
+    if deckc == "3":
+            CD.Extra_3[index] = new_dict
     indicator(view)
     view_load(deck)
 
@@ -1752,9 +1893,9 @@ def delete_button():
 
 
 def view_load(chosen_deck):
-    global cover_,serial,chosen_decks, deck
+    global cover_,serial,chosen_decks, deck, loading
 
-
+    loading = False
     cover_ = ctk.CTkFrame(window, fg_color=linen, border_color=brown, border_width=15)
     cover_.place(relx = 0.5, rely =0.5, relwidth =1.005, relheight = 1.005, anchor = ctk.CENTER)
 
@@ -1772,7 +1913,8 @@ def view_load(chosen_deck):
     print(chosen_decks)
 
 
-    view_frame._parent_canvas.bind_all("<MouseWheel>", lambda event: continue_view(chosen_decks))
+    window.bind_all("<MouseWheel>", lambda event: continue_view(chosen_decks))
+    view_frame._scrollbar.bind("<ButtonRelease-1>",lambda event: continue_view(chosen_decks),)
 
     
     for index, card in enumerate(deck):
@@ -1784,7 +1926,7 @@ def view_load(chosen_deck):
 
 
     view_frame.update_idletasks()
-    window.after(200,cover_.place_forget())
+    window.after(200, lambda: cover_.place_forget())
 
 def side_label(page):
     global hira_l, kana_l, kanji_l, start_l
@@ -1805,47 +1947,52 @@ def side_label(page):
 
 
 def intiate_title():
-    global title, ext_1_go,ext_2_go,ext_3_go, title1, deck, ext_1_view,ext_2_view,ext_3_info
+    global title, ext_1_go,ext_2_go,ext_3_go, title1, deck, ext_1_view,ext_2_view,ext_3_info,deckc
+
+    title = ""
+    title = title_deck.get()
+
+    if title == "":
+        title_deck.configure(placeholder_text = "Please put a title!", placeholder_text_color = ext.dwrong)
+        return
+    elif title == ext.title1 or title == ext.title2 or title == ext.title3:
+        title_deck.delete(0, ctk.END)
+        title_deck.configure(placeholder_text = "You've already used that title!", placeholder_text_color = ext.dwrong)
+        return
+    
     if ext.ext1 == "Y":
         ext.ext1 = "N"
         ext_1_go.configure
-        title = ""
-        title = title_deck.get()
         ext.title1 = title
         deck =  ext.deck_n["ext_1"]
+        deckc = "1"
+        indicator(add_new_cards)
 
 
-        if title == "":
-            title_deck.configure(placeholder_text = "Please put a title!", placeholder_text_color = ext.dwrong)
-        else:
-            indicator(add_new_cards)
     elif ext.ext2 == "Y":
         ext.ext2 = "N"
         ext_2_go.configure
-        title = ""
-        title = title_deck.get()
         ext.title2 = title
         deck =  ext.deck_n["ext_2"]
+        deckc = "2"
+        indicator(add_new_cards)
 
 
-        if title == "":
-            title_deck.configure(placeholder_text = "Please put a title!", placeholder_text_color = ext.dwrong)
-        else:
-            indicator(add_new_cards)
     elif ext.ext3 == "Y":
             ext.ext3 = "N"
             ext_3_go.configure
-            title = ""
-            title = title_deck.get()
             ext.title3 = title
             deck =  ext.deck_n["ext_3"]
+            deckc = "3"
+            indicator(add_new_cards)
+
+    else:
+        print("uhm")
+        print(ext.ext1)
+        print(ext.ext2)
+        print(ext.ext3)
     
     
-            if title == "":
-                title_deck.configure(placeholder_text = "Please put a title!", placeholder_text_color = ext.dwrong)
-            else:
-                indicator(add_new_cards)
-        
 
 
 def add_cards():
@@ -1904,7 +2051,12 @@ def add_cards():
                 "mnemonic_reading": mne_read,
                 "mnemonic_meaning": mne_mean}
 
-    deck.append(new_dict)
+    if deckc == "1":
+            CD.Extra_1.append(new_dict)
+    if deckc == "2":
+                CD.Extra_2.append(new_dict)
+    if deckc == "3":
+                CD.Extra_3.append(new_dict)
 
     character_entry.delete(0,"end")
     meaning_entry.delete(0,"end")
@@ -1914,30 +2066,84 @@ def add_cards():
     mne_mean_entry.delete(0,"end")
     print(deck)
 
+def loadingg(numm):
+    global cover_time
+    if cover and cover.winfo_exists():
+        if numm == "one":
+            cover.configure(image = ext.loading1_image)
+            if ext.mode == "D":
+                cover.active_pil_image = ext.loading1_image._dark_image
+            else:
+                cover.active_pil_image = ext.loading1_image._light_image
+            resize()
+            cover_time = window.after(200, lambda: loadingg("two"))
+            cover.update_idletasks()
+            print("hello")
+            
+        elif numm == "two":
+            cover.configure(image = ext.loading2_image)
+            if ext.mode == "D":
+                cover.active_pil_image = ext.loading2_image._dark_image
+            else:
+                cover.active_pil_image = ext.loading2_image._light_image
+            resize()
+            print("hello2")
+            cover_time = window.after(200, lambda: loadingg("three"))
+            cover.update_idletasks()
+            
+        elif numm == "three":
+            cover.configure(image = ext.loading3_image)
+            if ext.mode == "D":
+                cover.active_pil_image = ext.loading3_image._dark_image
+            else:
+                cover.active_pil_image = ext.loading3_image._light_image
+            resize()
+            cover_time = window.after(200, lambda: loadingg("one"))
+            cover.update_idletasks()
+            
+    else:
+        print("help")
+
+
 
 def indicator(page):
-    global ghost_pic,theme
+    global ghost_pic,theme,cover
+    if not window.winfo_exists():
+        return
     ext.streak = 0
     ext.t_streak = 0
+    cover = ctk.CTkLabel(window, fg_color=linen, border_color=brown, border_width=15, text = "", image = None)
     cover.place(relx=0.5, rely=0.5, relwidth=1.005, relheight=1.005, anchor=ctk.CENTER)
-    cover.lift()  
-    cover.update()
+    cover.lift()
+    if page == about:
+        loadingg("one")
+    window.update()
 
     for child in main_frame.winfo_children():
         child.destroy()
         
     
     page()
-    if page == edit:
-        k.update(n_5_info,n_4_info,n_3_info,n_2_info,n_1_info, ext_1_info,ext_2_info,ext_3_info)
+
 
     resize()
+    if cover_time:
+        window.after_cancel(cover_time)
     cover.update_idletasks()
+    if page == edit:
+            k.update(n_5_info,n_4_info,n_3_info,n_2_info,n_1_info, ext_1_info,ext_2_info,ext_3_info,n_5_go,n_4_go,n_3_go,n_2_go,n_1_go,ext_1_go,ext_2_go,ext_3_go)
     cover.place_forget()
+    
 
 
 
 def resize_static(label, image, per, min_h, mode, min_w, text_label,full):
+
+    if label == cover:
+        if image is None:
+            active_pil = getattr(label, "active_pil_image", None)
+        if active_pil is None:
+            return
     
     if full == "just_text" and text_label:
             try:
@@ -1946,16 +2152,31 @@ def resize_static(label, image, per, min_h, mode, min_w, text_label,full):
             except Exception:
                 return
             win_w = window.winfo_width()
-            print("heres the window width " + str(win_w))
-            print("heres the window width " + str(win_w))
             label_size = win_w * 0.78
             new_wrap = max(200, int(label_size * 0.60))
             text_label.configure(wraplength = new_wrap)
             return
+    elif full == "button":
+
+        if label is None:
+            return
+        try:
+            if not label.winfo_exists() or not label._text_label.winfo_exists():
+                return
+        except Exception:
+            return
+        btn_w = label.winfo_width()
+        if btn_w <= 1:
+            btn_w = int(window.winfo_width() * 0.35)
+        new_wrap = max(50, btn_w - 30)
+        if min_w:
+            new_wrap = min(new_wrap, min_w)
+        label._text_label.configure(wraplength=new_wrap)
+        return
 
     win_w = window.winfo_width()
     win_h = window.winfo_height()
-        
+    
     if win_h <= 100 or win_w <= 100:
         return
     
@@ -1967,9 +2188,7 @@ def resize_static(label, image, per, min_h, mode, min_w, text_label,full):
             return
     except Exception:
         return
-
     
-
     try:
         light_pil = image._light_image
         dark_pil = image._dark_image
@@ -1985,9 +2204,7 @@ def resize_static(label, image, per, min_h, mode, min_w, text_label,full):
         new_w = int(new_h * aspect_ratio)
     else:
         new_w = max(min_w, int(win_w * per))
-        new_h = min(int(new_w / aspect_ratio), 600)
-
-
+        new_h = (int(new_w / aspect_ratio))
     
     if full == True:
         new_wrap = max(200, int(new_w * 0.90) - 60)
@@ -2048,11 +2265,17 @@ def resize(e=None):
     resize_static(kai_text,image=ext.kai_text_image,per=0.31,min_h = 240, mode = "w", min_w = 462, text_label=kai_text_text, full = True)
     resize_static(finished_pic,None,per= .45,min_h=None,mode = "w",min_w=648,text_label=None, full = False)
     resize_static(kai_back,None,per = .55,min_h=494,mode="h", min_w=0,text_label=kai_talk, full = False)
-    resize_static(pic_kai,ext.edit_image,per = .4,min_h=0,mode = "w", min_w=656,text_label=actual, full = False)
-    resize_static(intro_label,image=ext.intro_image,per = .48,min_h=0,mode="w",min_w=729, text_label=None, full = False)
+    resize_static(pic_kai,ext.edit_image,per = .45,min_h=0,mode = "w", min_w=656,text_label=actual, full = False)
     resize_static(None, image = None, per = 0, min_h=0, mode = "w", min_w = 0, text_label = kai_textr, full = "just_text")
     resize_static(pic,image = ext.new_deck_image,per = .425, min_h=None, min_w=591, mode  = "w", text_label=pic_label, full = False)
     resize_static(pic_add, image = ext.add_card_image, per = .45, min_h=421, mode = "h", min_w = None, text_label=None, full = False)
+    resize_static(cover,image=None,per=.5,min_h = 0, mode = "w", min_w=810,text_label=None, full = False)
+    resize_static(kai_picture,image=ext.delete_image,per = .36, min_h=314, mode = "h", min_w=0, text_label=None, full = False)
+    resize_static(m_one,image=None,per = .6, min_h=314, mode = "h", min_w=0, text_label=None, full = "button")
+    resize_static(m_two,image=None,per = .6, min_h=314, mode = "h", min_w=0, text_label=None, full = "button")
+    resize_static(m_three,image=None,per = .6, min_h=314, mode = "h", min_w=0, text_label=None, full = "button")
+    resize_static(m_three,image=None,per = .6, min_h=314, mode = "h", min_w=0, text_label=None, full = "button")
+
 
 def on_closing():
     CD.save_character_data()

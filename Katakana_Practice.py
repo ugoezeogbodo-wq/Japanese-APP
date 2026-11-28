@@ -46,7 +46,7 @@ def status_check():
                         queue.append(nihon) 
     
 
-def load_new_deck(k_target_l, k_one, k_two, k_three, k_four, k_target_lt, k_romaji):
+def load_new_deck(k_target_l, k_one, k_two, k_three, k_four, k_target_lt, k_romaji, indicator, finished):
     global target ,final, advanced
     if ext.page == 3 or ext.page == 4:
         k_one.configure(state="normal", fg_color = ext.cream, border_color = ext.brown, hover_color =ext.dcream)
@@ -58,7 +58,8 @@ def load_new_deck(k_target_l, k_one, k_two, k_three, k_four, k_target_lt, k_roma
         k_romaji.configure(state = "normal")
     status_check()
     if queue == []:
-        print("You're all caught up! Good Job!")
+        ext.rn = "kai"
+        indicator(finished)
     target = random.choice(queue)
     disposable = []
     for char in CD.katakana_dataset:

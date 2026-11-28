@@ -5,6 +5,7 @@ import customtkinter as ctk
 import Extra as ext
 
 
+
 stages = {
     0: dt.timedelta(seconds=5),
     1: dt.timedelta(minutes=1),
@@ -61,6 +62,7 @@ def load_new_deck(target_l, one, two, three, four, target_lt, romaji, indicator,
         romaji.configure(state = "normal")
     status_check()
     if queue == []:
+        ext.rn = "kai"
         indicator(finished)
     else:
         target = random.choice(queue)

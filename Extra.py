@@ -10,7 +10,7 @@ PROFILE_FILE = "user_profile.json"
 
 page = ""
 name = ""
-gender = "girl"
+gender = "boy"
 streak = 0
 t_streak = 0
 h_streak = 0 
@@ -70,13 +70,19 @@ ext3 = "Y"
 
 mode = ""
 
-hiragana = Image.open("hiragana.png")
-hiragana_d = Image.open("hiragana_d.png")
-hiragana_image = ctk.CTkImage(size = (500,698), light_image=hiragana, dark_image=hiragana_d)
 
-katakana = Image.open("katakana.png")
-katakana_d = Image.open("katakana_d.png")
-katakana_image = ctk.CTkImage(size = (500,698), light_image=katakana, dark_image=katakana_d)
+
+loading1 = Image.open("loading1.png")
+loading1d = Image.open("loading1d.png")
+loading1_image = ctk.CTkImage(size = (810,600), light_image=loading1, dark_image=loading1d)
+
+loading2 = Image.open("loading2.png")
+loading2d = Image.open("loading2d.png")
+loading2_image = ctk.CTkImage(size = (810,600), light_image=loading2, dark_image=loading2d)
+
+loading3 = Image.open("loading3.png")
+loading3d = Image.open("loading3d.png")
+loading3_image = ctk.CTkImage(size = (810,600), light_image=loading3, dark_image=loading3d)
 
 new_deck = Image.open("new_deck.png")
 new_deck_d = Image.open("new_deck_d.png")
@@ -224,6 +230,10 @@ kai_5_image = ctk.CTkImage(size = (202.5,300), light_image=kai_5, dark_image=kai
 kai_finished = Image.open("kai_finished.png")
 kai_finished_d = Image.open("kai_finished_d.png")
 kai_finished_image = ctk.CTkImage(size = (648,510), light_image=kai_finished, dark_image=kai_finished_d )
+
+no_more = Image.open("no_more.png")
+no_mored = Image.open("no_mored.png")
+no_more_image = ctk.CTkImage(size = (648,510), light_image=no_more, dark_image=no_mored )
 
 limit = Image.open("limit.png")
 limit_d = Image.open("limit_d.png")

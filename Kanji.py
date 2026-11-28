@@ -116,7 +116,7 @@ def get_learn_data():
     }
 
 
-def update(n_5_info,n_4_info,n_3_info,n_2_info,n_1_info,ext_1_info,ext_2_info,ext_3_info):
+def update(n_5_info,n_4_info,n_3_info,n_2_info,n_1_info,ext_1_info,ext_2_info,ext_3_info,n_5_go,n_4_go,n_3_go,n_2_go,n_1_go,ext_1_go,ext_2_go,ext_3_go):
     global unlearnt_5,unlearnt_4,unlearnt_3,unlearnt_2,unlearnt_1,unlearnt_ext_1,unlearnt_ext_2,unlearnt_ext_3, available_n5,available_n4,available_n3,available_n2,available_n1,available_ext1,available_ext2,available_ext3
     decks = ["n_5","n_4","n_3","n_2","n_1", "ext_1","ext_2","ext_3"]
     now = dt.datetime.now()
@@ -165,6 +165,8 @@ def update(n_5_info,n_4_info,n_3_info,n_2_info,n_1_info,ext_1_info,ext_2_info,ex
                         ext.review_5 += 1
 
                 print(unlearnt_5)
+                if unlearnt_5 == 0:
+                    n_5_go.configure(state="disabled")
                 n_5_info.configure(text = "Ready to Learn: "+ str(get_learn_data()[deck]) + "\n Ready to Review: " + str(ext.review_5) + "\nUnlearnt: " + str(unlearnt_5))
 
             if deck == "n_4":
@@ -172,6 +174,8 @@ def update(n_5_info,n_4_info,n_3_info,n_2_info,n_1_info,ext_1_info,ext_2_info,ex
                     if kanji["status_meaning"] <= 1:
                         unlearnt_4 += 1
                         available_n4.append(kanji)
+                    if unlearnt_4 == 0:
+                        n_4_go.configure(state="disabled")
                    
                     if kanji["due_time_meaning"] is not None and kanji["due_time_meaning"] <= now:
                         ext.review_4 += 1
@@ -184,6 +188,9 @@ def update(n_5_info,n_4_info,n_3_info,n_2_info,n_1_info,ext_1_info,ext_2_info,ex
                     if kanji["status_meaning"] <= 1:
                         unlearnt_3 += 1
                         available_n3.append(kanji)
+                    if unlearnt_3 == 0:
+                        n_3_go.configure(state="disabled")
+                    
                     
                     if kanji["due_time_meaning"] is not None and kanji["due_time_meaning"] <= now:
                         ext.review_3 += 1
@@ -196,6 +203,8 @@ def update(n_5_info,n_4_info,n_3_info,n_2_info,n_1_info,ext_1_info,ext_2_info,ex
                     if kanji["status_meaning"] <= 1:
                         unlearnt_2 += 1
                         available_n2.append(kanji)
+                    if unlearnt_2 == 0:
+                        n_2_go.configure(state="disabled")
                    
                     if kanji["due_time_meaning"] is not None and kanji["due_time_meaning"] <= now:
                         ext.review_2 += 1
@@ -208,6 +217,8 @@ def update(n_5_info,n_4_info,n_3_info,n_2_info,n_1_info,ext_1_info,ext_2_info,ex
                     if kanji["status_meaning"] <= 1:
                         unlearnt_1 += 1
                         available_n1.append(kanji)
+                    if unlearnt_1 == 0:
+                        n_1_go.configure(state="disabled")
                    
                     if kanji["due_time_meaning"] is not None and kanji["due_time_meaning"] <= now:
                         ext.review_1 += 1
@@ -220,6 +231,8 @@ def update(n_5_info,n_4_info,n_3_info,n_2_info,n_1_info,ext_1_info,ext_2_info,ex
                     if kanji["status_meaning"] <= 1:
                         unlearnt_ext_1 += 1
                         available_ext1.append(kanji)
+                    if unlearnt_ext_1 == 0:
+                        ext_1_go.configure(state="disabled")
                     
                     if kanji["due_time_meaning"] is not None and kanji["due_time_meaning"] <= now:
                         ext.review_ext_1 += 1
@@ -232,6 +245,8 @@ def update(n_5_info,n_4_info,n_3_info,n_2_info,n_1_info,ext_1_info,ext_2_info,ex
                     if kanji["status_meaning"] <= 1:
                         unlearnt_ext_2 += 1
                         available_ext2.append(kanji)
+                    if unlearnt_ext_2 == 0:
+                        ext_2_go.configure(state="disabled")
                     
                     if kanji["due_time_meaning"] is not None and kanji["due_time_meaning"] <= now:
                         ext.review_ext_2 += 1
@@ -244,6 +259,8 @@ def update(n_5_info,n_4_info,n_3_info,n_2_info,n_1_info,ext_1_info,ext_2_info,ex
                     if kanji["status_meaning"] <= 1:
                         unlearnt_ext_3 += 1
                         available_ext3.append(kanji)
+                    if unlearnt_ext_3 == 0:
+                        ext_3_go.configure(state="disabled")
                     if kanji["due_time_meaning"] is not None and kanji["due_time_meaning"] <= now:
                         ext.review_ext_3 += 1
                     if kanji["due_time_reading"] is not None and kanji["due_time_reading"] <= now:
@@ -263,10 +280,7 @@ def learn(button, character, info,radic,radica, mnemonic,c1,c2,c3,c4,c5,indicato
             print(take)
             new = random.sample(available_n5, k= take)
             character.configure(text = new[0]["character"])
-            if str(new[0]["meaning2"]):
-                info.configure(text = "Meanings: " + new[0]["meaning"] + "/" + str(new[0]["meaning2"]) + "\nReading: " + new[0]["hiragana"] + " (" + new[0]["romaji"] + ")" + "\nType: " + new[0]["type"])
-            else:
-                info.configure(text = "Meaning: " + new[0]["meaning"] + "\nReading: " + new[0]["hiragana"] + " (" + new[0]["romaji"] + ")" + "\nType: " + new[0]["type"])
+            info.configure(text = "Meaning: " + new[0]["meaning"] + "\nReading: " + new[0]["hiragana"] + " (" + new[0]["romaji"] + ")" + "\nType: " + new[0]["type"])
             radicals = ", ".join(new[0]["radicals"])
             radic.configure(text = "Radical(s) Present:")
             radica.configure(text = str(radicals))
@@ -282,10 +296,7 @@ def learn(button, character, info,radic,radica, mnemonic,c1,c2,c3,c4,c5,indicato
                 print(take)
                 new = random.sample(available_n4, k= take)
                 character.configure(text = new[0]["character"])
-                if str(new[0]["meaning2"]):
-                    info.configure(text = "Meanings: " + new[0]["meaning"] + "/" + str(new[0]["meaning2"]) + "\nReading: " + new[0]["hiragana"] + " (" + new[0]["romaji"] + ")" + "\nType: " + new[0]["type"])
-                else:
-                    info.configure(text = "Meaning: " + new[0]["meaning"] + "\nReading: " + new[0]["hiragana"] + " (" + new[0]["romaji"] + ")" + "\nType: " + new[0]["type"])
+                info.configure(text = "Meaning: " + new[0]["meaning"] + "\nReading: " + new[0]["hiragana"] + " (" + new[0]["romaji"] + ")" + "\nType: " + new[0]["type"])
                 radicals = ", ".join(new[0]["radicals"])
                 radic.configure(text = "Radical(s) Present:")
                 radica.configure(text = str(radicals))
@@ -300,10 +311,7 @@ def learn(button, character, info,radic,radica, mnemonic,c1,c2,c3,c4,c5,indicato
                 print(take)
                 new = random.sample(available_n3, k= take)
                 character.configure(text = new[0]["character"])
-                if str(new[0]["meaning2"]):
-                    info.configure(text = "Meanings: " + new[0]["meaning"] + "/" + str(new[0]["meaning2"]) + "\nReading: " + new[0]["hiragana"] + " (" + new[0]["romaji"] + ")" + "\nType: " + new[0]["type"])
-                else:
-                    info.configure(text = "Meaning: " + new[0]["meaning"] + "\nReading: " + new[0]["hiragana"] + " (" + new[0]["romaji"] + ")" + "\nType: " + new[0]["type"])
+                info.configure(text = "Meaning: " + new[0]["meaning"] + "\nReading: " + new[0]["hiragana"] + " (" + new[0]["romaji"] + ")" + "\nType: " + new[0]["type"])
                 radicals = ", ".join(new[0]["radicals"])
                 radic.configure(text = "Radical(s) Present:")
                 radica.configure(text = str(radicals))
@@ -318,14 +326,12 @@ def learn(button, character, info,radic,radica, mnemonic,c1,c2,c3,c4,c5,indicato
                 print(take)
                 new = random.sample(available_n2, k= take)
                 character.configure(text = new[0]["character"])
-                if str(new[0]["meaning2"]):
-                    info.configure(text = "Meanings: " + new[0]["meaning"] + "/" + str(new[0]["meaning2"]) + "\nReading: " + new[0]["hiragana"] + " (" + new[0]["romaji"] + ")" + "\nType: " + new[0]["type"])
-                else:
-                    info.configure(text = "Meaning: " + new[0]["meaning"] + "\nReading: " + new[0]["hiragana"] + " (" + new[0]["romaji"] + ")" + "\nType: " + new[0]["type"])
+                info.configure(text = "Meaning: " + new[0]["meaning"] + "\nReading: " + new[0]["hiragana"] + " (" + new[0]["romaji"] + ")" + "\nType: " + new[0]["type"])
                 radicals = ", ".join(new[0]["radicals"])
                 radic.configure(text = "Radical(s) Present:")
                 radica.configure(text = str(radicals))
                 mnemonic.configure(text = "Meaning mnemonic:\n " + new[0]["mnemonic_meaning"] + "\n\nReading mnemonic:\n " + new[0]["mnemonic_reading"])
+            else:
                 indicator(finished)
                 
     if button == "n_1":
@@ -335,10 +341,7 @@ def learn(button, character, info,radic,radica, mnemonic,c1,c2,c3,c4,c5,indicato
                 print(take)
                 new = random.sample(available_n1, k= take)
                 character.configure(text = new[0]["character"])
-                if str(new[0]["meaning2"]):
-                    info.configure(text = "Meanings: " + new[0]["meaning"] + "/" + str(new[0]["meaning2"]) + "\nReading: " + new[0]["hiragana"] + " (" + new[0]["romaji"] + ")" + "\nType: " + new[0]["type"])
-                else:
-                    info.configure(text = "Meaning: " + new[0]["meaning"] + "\nReading: " + new[0]["hiragana"] + " (" + new[0]["romaji"] + ")" + "\nType: " + new[0]["type"])
+                info.configure(text = "Meaning: " + new[0]["meaning"] + "\nReading: " + new[0]["hiragana"] + " (" + new[0]["romaji"] + ")" + "\nType: " + new[0]["type"])
                 radicals = ", ".join(new[0]["radicals"])
                 radic.configure(text = "Radical(s) Present:")
                 radica.configure(text = str(radicals))
@@ -353,15 +356,13 @@ def learn(button, character, info,radic,radica, mnemonic,c1,c2,c3,c4,c5,indicato
                 print(take)
                 new = random.sample(available_ext1, k= take)
                 character.configure(text = new[0]["character"])
-                if str(new[0]["meaning2"]):
-                    info.configure(text = "Meanings: " + new[0]["meaning"] + "/" + str(new[0]["meaning2"]) + "\nReading: " + new[0]["hiragana"] + " (" + new[0]["romaji"] + ")")
-                else:
-                    info.configure(text = "Meaning: " + new[0]["meaning"] + "\nReading: " + new[0]["hiragana"] + " (" + new[0]["romaji"] + ")")
+                info.configure(text = "Meaning: " + new[0]["meaning"] + "\nReading: " + new[0]["hiragana"] + " (" + new[0]["romaji"] + ")")
                 radicals = ", ".join(new[0]["radicals"])
                 radic.configure(text = "Radical(s) Present:")
                 radica.configure(text = str(radicals))
                 mnemonic.configure(text = "Meaning mnemonic:\n " + new[0]["mnemonic_meaning"] + "\n\nReading mnemonic:\n " + new[0]["mnemonic_reading"])
-                indicator(finished)
+           else:
+               indicator(finished)
                 
     if button == "ext_2":
             if int(today) < int(limit):
@@ -370,10 +371,7 @@ def learn(button, character, info,radic,radica, mnemonic,c1,c2,c3,c4,c5,indicato
                 print(take)
                 new = random.sample(available_ext2, k= take)
                 character.configure(text = new[0]["character"])
-                if str(new[0]["meaning2"]):
-                    info.configure(text = "Meanings: " + new[0]["meaning"] + "/" + str(new[0]["meaning2"]) + "\nReading: " + new[0]["hiragana"] + " (" + new[0]["romaji"] + ")")
-                else:
-                    info.configure(text = "Meaning: " + new[0]["meaning"] + "\nReading: " + new[0]["hiragana"] + " (" + new[0]["romaji"] + ")")
+                info.configure(text = "Meaning: " + new[0]["meaning"] + "\nReading: " + new[0]["hiragana"] + " (" + new[0]["romaji"] + ")")
                 radicals = ", ".join(new[0]["radicals"])
                 radic.configure(text = "Radical(s) Present:")
                 radica.configure(text = str(radicals))
@@ -388,14 +386,12 @@ def learn(button, character, info,radic,radica, mnemonic,c1,c2,c3,c4,c5,indicato
                 print(take)
                 new = random.sample(available_ext3, k= take)
                 character.configure(text = new[0]["character"])
-                if str(new[0]["meaning2"]):
-                    info.configure(text = "Meanings: " + new[0]["meaning"] + "/" + str(new[0]["meaning2"]) + "\nReading: " + new[0]["hiragana"] + " (" + new[0]["romaji"] + ")")
-                else:
-                    info.configure(text = "Meaning: " + new[0]["meaning"] + "\nReading: " + new[0]["hiragana"] + " (" + new[0]["romaji"] + ")")
+                info.configure(text = "Meaning: " + new[0]["meaning"] + "\nReading: " + new[0]["hiragana"] + " (" + new[0]["romaji"] + ")")
                 radicals = ", ".join(new[0]["radicals"])
                 radic.configure(text = "Radical(s) Present:")
                 radica.configure(text = str(radicals))
                 mnemonic.configure(text = "Meaning mnemonic:\n " + new[0]["mnemonic_meaning"] + "\n\nReading mnemonic:\n " + new[0]["mnemonic_reading"])
+            else:
                 indicator(finished)
                 
     button_change(c1,c2,c3,c4,c5)
@@ -412,18 +408,12 @@ def update_learn(number,button,c1,c2,c3,c4,c5,character,info,radica,mnemonic):
     number.configure(state = "disabled")
     character.configure(text = new[button]['character'])
     if current_deck == "show":
-        if new[button]["meaning2"]:
-            info.configure(text = "Meanings: " + new[button]["meaning"] + "/" + str(new[button]["meaning2"]) + "\nReading: " + new[button]["hiragana"] + " (" + new[button]["romaji"] + ")" + "\nType: " + new[button]["type"])
-        else:
-            info.configure(text = "Meaning: " + new[button]["meaning"] + "\nReading: " + new[button]["hiragana"] + " (" + new[button]["romaji"] + ")" + "\nType: " + new[button]["type"])
+        info.configure(text = "Meaning: " + new[button]["meaning"] + "\nReading: " + new[button]["hiragana"] + " (" + new[button]["romaji"] + ")" + "\nType: " + new[button]["type"])
         radicals = ", ".join(new[button]["radicals"])
         radica.configure(text = str(radicals))
         mnemonic.configure(text = "Meaning mnemonic:\n " + new[button]["mnemonic_meaning"] + "\n\nReading mnemonic:\n " + new[button]["mnemonic_reading"])
     else:
-        if str(new[button]["meaning2"]):
-                info.configure(text = "Meanings: " + new[button]["meaning"] + "/" + str(new[button]["meaning2"]) + "\nReading: " + new[button]["hiragana"] + " (" + new[button]["romaji"] + ")")
-        else:
-                info.configure(text = "Meaning: " + new[button]["meaning"] + "\nReading: " + new[button]["hiragana"] + " (" + new[button]["romaji"] + ")")
+        info.configure(text = "Meaning: " + new[button]["meaning"] + "\nReading: " + new[button]["hiragana"] + " (" + new[button]["romaji"] + ")")
         radicals = ", ".join(new[button]["radicals"])
         radica.configure(text = str(radicals))
         mnemonic.configure(text = "Meaning mnemonic:\n " + new[button]["mnemonic_meaning"] + "\n\nReading mnemonic:\n " + new[button]["mnemonic_reading"])
@@ -597,7 +587,6 @@ def meaning_connect_function(meaning_connect,indicator,page, meaning2_connect):
 def meaning_connect_but(button,done1,kai,talk,resize):
     global pressed,c_charcater, c_card, ans, c_meaning, c_button, count,affirm
     ans = button.cget("text")
-
 
     if pressed == "No":
         ans = button.cget("text")
@@ -790,6 +779,7 @@ def whacka_start(nine,timer,kanji_label,window, start, one_button,two_button,thr
         start.configure(text = "Finish", state = "normal", command = lambda: indicator(kanji_mid))
         remove_learn()
         print("banzai")
+        rn = 0
        
 def time_update(timer,window,start, one_button,two_button,three_button,five_button,four_button,six_button,seven_button,eight_button,nine_button,talk,kai,resize):
     global rn, time_left,timer_a,new
