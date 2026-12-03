@@ -90,7 +90,7 @@ def load_new_deck(k_target_l, k_one, k_two, k_three, k_four, k_target_lt, k_roma
          k_target_lt.configure(text = target['character'])
     print(target["romaji"])
 
-def check_answer(button, k_target_l, k_one, k_two, k_three, k_four,k_target_lt, k_romaji,k_feedback_label, k_feedback, k_feedback_t, k_feedback_label_t, resize, cstreak):
+def check_answer(button, k_target_l, k_one, k_two, k_three, k_four,k_target_lt, k_romaji,k_feedback_label, k_feedback, k_feedback_t, k_feedback_label_t, resize,indicator,finished, cstreak):
     global target, now, tries,affirm,track
     now = dt.datetime.now()
 
@@ -190,11 +190,11 @@ def check_answer(button, k_target_l, k_one, k_two, k_three, k_four,k_target_lt, 
                 k_two.configure(state="disabled"),
                 k_three.configure(state="disabled"),
                 k_four.configure(state="disabled"),
-                button.after(1000, lambda: [load_new_deck(k_target_l, k_one, k_two, k_three, k_four, k_target_lt, k_romaji)])
+                button.after(1000, lambda: [load_new_deck(k_target_l, k_one, k_two, k_three, k_four, k_target_lt, k_romaji,indicator,finished)])
             elif ext.page == 6:
                 k_romaji.configure(fg_color = ext.right, border_color = ext.dright)
                 k_romaji.configure(state = "disabled")
-                k_romaji.after(250, lambda: [load_new_deck(k_target_l, k_one, k_two, k_three, k_four, k_target_lt, k_romaji), k_romaji.delete(0, "end")])
+                k_romaji.after(250, lambda: [load_new_deck(k_target_l, k_one, k_two, k_three, k_four, k_target_lt, k_romaji,indicator,finished), k_romaji.delete(0, "end")])
     else:
             ext.streak = 0
             cstreak.configure(text = "Current streak: " + str(ext.streak) + " \nHighest streak: " + str(ext.t_streak)+ " ")

@@ -27,7 +27,7 @@ final = []
 advanced = False
 tries = 0
 track = 0
-affirm = ["Goodjob, keep up the good work", "Right on the mark!", "You're really good at this, aren't you?", ]
+affirm = ["Goodjob, keep up the good work.", "Right on the mark!!", "You're really good at this, aren't you?"]
 
 def status_check():
     global queue, now, advanced

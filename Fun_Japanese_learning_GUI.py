@@ -1,14 +1,48 @@
+from pathlib import Path
+import sys
+from PIL import Image
+import builtins
+
+_original_open = builtins.open
+
+def get_asset_path(filename: str) -> str:
+    path = Path(filename)
+    if path.is_absolute():
+        return str(path)
+    if hasattr(sys, "_MEIPASS"):
+        return str(Path(sys._MEIPASS) / path)
+    return str(Path(__file__).resolve().parent / path)
+
+_original_image_open = Image.open
+
+def _patched_image_open(fp, *args, **kwargs):
+    if isinstance(fp, (str, Path)):
+        fp = get_asset_path(str(fp))
+    return _original_image_open(fp, *args, **kwargs)
+
+Image.open = _patched_image_open
+
+def _patched_open(file, mode="r", *args, **kwargs):
+    if isinstance(file, (str, Path)) and "r" in mode and "w" not in mode and "a" not in mode and "+" not in mode:
+        resolved = get_asset_path(str(file))
+        if Path(resolved).exists():
+            file = resolved
+    return _original_open(file, mode, *args, **kwargs)
+
+builtins.open = _patched_open
+
 import Nihongo_Charater_Practice as ncp
 import Kanji_Practice as kp
 import Katakana_Practice as kap
 import customtkinter as ctk
 import Extra as ext
-from PIL import Image
+
 import Kanji as k
 import json
 import jaconv
 import datetime as dt
 import Character_Dictionary as CD
+
 
 hiragana = Image.open("hiragana.png")
 hiragana_d = Image.open("hiragana_d.png")
@@ -659,15 +693,35 @@ def kanji_mid():
 
     def add_values():
         global loaded,options
-        loaded = ["None", "N_5 Deck", "N_4 Deck", "N_3 Deck","N_2 Deck", "N_1 Deck"]
+        loaded = []
+        now = dt.datetime.now()
 
-        if ext.ext1 == "N":
-            loaded.append(ext.title1)
-        if ext.ext2 == "N":
-            loaded.append(ext.title2)
-        if ext.ext3 == "N":
-            loaded.append(ext.title3)
+        deck_list = [(CD.Extra_1, ext.title1),
+                     (CD.Extra_2, ext.title2),
+                     (CD.Extra_3, ext.title3),
+                     (CD.Kanji_n5,"N_5 Deck"),
+                     (CD.Kanji_n4,"N_4 Deck"),
+                     (CD.Kanji_n3,"N_3 Deck"),
+                     (CD.Kanji_n2,"N_2 Deck"),
+                     (CD.Kanji_n1,"N_1 Deck")]
 
+        count = 0
+
+        for deck,title in deck_list:
+            counttt = 0 
+            for card in deck:
+                
+                if card["due_time_reading"] != None and card["due_time_reading"] <= now :
+                        counttt += 1
+                        print(card.get("due_time_reading"), card.get("due_time_meaning"), "now:", now, counttt)
+                if card["due_time_meaning"] != None and card["due_time_meaning"] <= now :
+                        counttt += 1
+                        print(card.get("due_time_reading"), card.get("due_time_meaning"), "now:", now, counttt)
+            if counttt != 0:
+                loaded.append(title + " (" + str(counttt) + ")")    
+        if len(loaded) == 0:
+            loaded.append("Nothing to review!!")
+        
 
         options.configure(values = loaded)
 
@@ -772,6 +826,7 @@ def kanji_mr():
     cstreak.place(relx= .5, rely=.5, relwidth = 1, relheight = 1, anchor = ctk.CENTER)
 
 def kanji_m():
+    
     global m_target_l,m_one,m_two,m_three,m_four, m_feedback_label,m_feedback
     ext.page = 10
     side_bar()
@@ -796,13 +851,13 @@ def kanji_m():
     m_target_l.place(relx= 0.57, rely= 0.5, relwidth = 0.8, relheight = 0.2, anchor = ctk.CENTER )
 
 
-    m_one = ctk.CTkButton(main_frame, fg_color=pink, corner_radius=5, border_color=cream, font=(coolfont,40, "bold"), border_width=5, hover_color=dpink, command=lambda: kp.check_answer_0(m_one, m_target_l, m_one, m_two, m_three, m_four, m_target_lt, m_romaji, m_feedback_label,m_feedback, m_feedback_t, m_feedback_label_t,resize, indicator, finished, cstreak))
+    m_one = ctk.CTkButton(main_frame, fg_color=pink, corner_radius=5, border_color=cream, font=(coolfont,30, "bold"), border_width=5, hover_color=dpink, command=lambda: kp.check_answer_0(m_one, m_target_l, m_one, m_two, m_three, m_four, m_target_lt, m_romaji, m_feedback_label,m_feedback, m_feedback_t, m_feedback_label_t,resize, indicator, finished, cstreak))
     m_one.place(relx = 0.37, rely = .7, relwidth = .37, relheight = 0.17, anchor = ctk.CENTER)
-    m_two = ctk.CTkButton(main_frame, fg_color=pink, corner_radius=5, border_color=cream, font=(coolfont,40, "bold"), border_width=5, hover_color=dpink, command=lambda: kp.check_answer_0(m_two, m_target_l, m_one, m_two, m_three, m_four, m_target_lt, m_romaji, m_feedback_label,m_feedback, m_feedback_t, m_feedback_label_t,resize, indicator, finished, cstreak))
+    m_two = ctk.CTkButton(main_frame, fg_color=pink, corner_radius=5, border_color=cream, font=(coolfont,30, "bold"), border_width=5, hover_color=dpink, command=lambda: kp.check_answer_0(m_two, m_target_l, m_one, m_two, m_three, m_four, m_target_lt, m_romaji, m_feedback_label,m_feedback, m_feedback_t, m_feedback_label_t,resize, indicator, finished, cstreak))
     m_two.place(relx = 0.77, rely = .7, relwidth = .37, relheight = 0.17, anchor = ctk.CENTER)
-    m_three = ctk.CTkButton(main_frame, fg_color=pink, corner_radius=5, border_color=cream, font=(coolfont,40, "bold"), border_width=5, hover_color=dpink, command=lambda: kp.check_answer_0(m_three, m_target_l, m_one, m_two, m_three, m_four, m_target_lt, m_romaji, m_feedback_label,m_feedback, m_feedback_t, m_feedback_label_t,resize, indicator, finished, cstreak))
+    m_three = ctk.CTkButton(main_frame, fg_color=pink, corner_radius=5, border_color=cream, font=(coolfont,30, "bold"), border_width=5, hover_color=dpink, command=lambda: kp.check_answer_0(m_three, m_target_l, m_one, m_two, m_three, m_four, m_target_lt, m_romaji, m_feedback_label,m_feedback, m_feedback_t, m_feedback_label_t,resize, indicator, finished, cstreak))
     m_three.place(relx = 0.37, rely = .88, relwidth = .37, relheight = 0.17, anchor = ctk.CENTER)
-    m_four = ctk.CTkButton(main_frame, fg_color=pink, corner_radius=5, border_color=cream, font=(coolfont,40, "bold"), border_width=5, hover_color=dpink, command=lambda: kp.check_answer_0(m_four, m_target_l, m_one, m_two, m_three, m_four, m_target_lt, m_romaji, m_feedback_label,m_feedback, m_feedback_t, m_feedback_label_t,resize, indicator, finished, cstreak))
+    m_four = ctk.CTkButton(main_frame, fg_color=pink, corner_radius=5, border_color=cream, font=(coolfont,30, "bold"), border_width=5, hover_color=dpink, command=lambda: kp.check_answer_0(m_four, m_target_l, m_one, m_two, m_three, m_four, m_target_lt, m_romaji, m_feedback_label,m_feedback, m_feedback_t, m_feedback_label_t,resize, indicator, finished, cstreak))
     m_four.place(relx = 0.77, rely = .88, relwidth = .37, relheight = 0.17, anchor = ctk.CENTER)
 
     cstreak_frame = ctk.CTkFrame(main_frame, fg_color=pink)
@@ -834,13 +889,13 @@ def kana_m():
     k_target_l = ctk.CTkLabel(main_frame, fg_color=cream, border_color=dgrey, border_width=5, corner_radius=5, font=(coolfont,55, "bold"), text_color=brown)
     k_target_l.place(relx= 0.57, rely= 0.5, relwidth = 0.8, relheight = 0.2, anchor = ctk.CENTER )
 
-    k_one = ctk.CTkButton(main_frame, fg_color=cream, corner_radius=5, border_color=brown,text_color=dgrey, font=(coolfont,40, "bold"), border_width=5, hover_color=dcream, command=lambda: kap.check_answer(button = k_one, k_target_l=k_target_l, k_one=k_one, k_two=k_two, k_three=k_three, k_four=k_four,k_target_lt=k_target_lt, k_romaji=k_romaji, k_feedback_label=k_feedback_label,k_feedback=k_feedback,k_feedback_t=k_feedback_t,k_feedback_label_t=k_feedback_label_t, resize=resize,cstreak=cstreak))
+    k_one = ctk.CTkButton(main_frame, fg_color=cream, corner_radius=5, border_color=brown,text_color=dgrey, font=(coolfont,40, "bold"), border_width=5, hover_color=dcream, command=lambda: kap.check_answer(button = k_one, k_target_l=k_target_l, k_one=k_one, k_two=k_two, k_three=k_three, k_four=k_four,k_target_lt=k_target_lt, k_romaji=k_romaji, k_feedback_label=k_feedback_label,k_feedback=k_feedback,k_feedback_t=k_feedback_t,k_feedback_label_t=k_feedback_label_t, resize=resize, indicator=indicator, finished=finished, cstreak=cstreak))
     k_one.place(relx = 0.37, rely = .7, relwidth = .37, relheight = 0.17, anchor = ctk.CENTER)
-    k_two = ctk.CTkButton(main_frame, fg_color=cream, corner_radius=5, border_color=brown,text_color=dgrey, font=(coolfont,40, "bold"), border_width=5, hover_color=dcream, command=lambda: kap.check_answer(button = k_two, k_target_l=k_target_l, k_one=k_one, k_two=k_two, k_three=k_three, k_four=k_four,k_target_lt=k_target_lt, k_romaji=k_romaji, k_feedback_label=k_feedback_label,k_feedback=k_feedback,k_feedback_t=k_feedback_t,k_feedback_label_t=k_feedback_label_t, resize=resize,cstreak=cstreak))
+    k_two = ctk.CTkButton(main_frame, fg_color=cream, corner_radius=5, border_color=brown,text_color=dgrey, font=(coolfont,40, "bold"), border_width=5, hover_color=dcream, command=lambda: kap.check_answer(button = k_two, k_target_l=k_target_l, k_one=k_one, k_two=k_two, k_three=k_three, k_four=k_four,k_target_lt=k_target_lt, k_romaji=k_romaji, k_feedback_label=k_feedback_label,k_feedback=k_feedback,k_feedback_t=k_feedback_t,k_feedback_label_t=k_feedback_label_t, resize=resize, indicator=indicator, finished=finished, cstreak=cstreak))
     k_two.place(relx = 0.77, rely = .7, relwidth = .37, relheight = 0.17, anchor = ctk.CENTER)
-    k_three = ctk.CTkButton(main_frame, fg_color=cream, corner_radius=5, border_color=brown,text_color=dgrey, font=(coolfont,40, "bold"), border_width=5, hover_color=dcream, command=lambda: kap.check_answer(button = k_three, k_target_l=k_target_l, k_one=k_one, k_two=k_two, k_three=k_three, k_four=k_four,k_target_lt=k_target_lt, k_romaji=k_romaji, k_feedback_label=k_feedback_label,k_feedback=k_feedback,k_feedback_t=k_feedback_t,k_feedback_label_t=k_feedback_label_t, resize=resize, cstreak=cstreak))
+    k_three = ctk.CTkButton(main_frame, fg_color=cream, corner_radius=5, border_color=brown,text_color=dgrey, font=(coolfont,40, "bold"), border_width=5, hover_color=dcream, command=lambda: kap.check_answer(button = k_three, k_target_l=k_target_l, k_one=k_one, k_two=k_two, k_three=k_three, k_four=k_four,k_target_lt=k_target_lt, k_romaji=k_romaji, k_feedback_label=k_feedback_label,k_feedback=k_feedback,k_feedback_t=k_feedback_t,k_feedback_label_t=k_feedback_label_t, resize=resize, indicator=indicator, finished=finished, cstreak=cstreak))
     k_three.place(relx = 0.37, rely = .88, relwidth = .37, relheight = 0.17, anchor = ctk.CENTER)
-    k_four = ctk.CTkButton(main_frame, fg_color=cream, corner_radius=5, border_color=brown,text_color=dgrey, font=(coolfont,40, "bold"), border_width=5, hover_color=dcream, command=lambda: kap.check_answer(button = k_four, k_target_l=k_target_l, k_one=k_one, k_two=k_two, k_three=k_three, k_four=k_four,k_target_lt=k_target_lt, k_romaji=k_romaji, k_feedback_label=k_feedback_label,k_feedback=k_feedback,k_feedback_t=k_feedback_t,k_feedback_label_t=k_feedback_label_t, resize=resize, cstreak=cstreak))
+    k_four = ctk.CTkButton(main_frame, fg_color=cream, corner_radius=5, border_color=brown,text_color=dgrey, font=(coolfont,40, "bold"), border_width=5, hover_color=dcream, command=lambda: kap.check_answer(button = k_four, k_target_l=k_target_l, k_one=k_one, k_two=k_two, k_three=k_three, k_four=k_four,k_target_lt=k_target_lt, k_romaji=k_romaji, k_feedback_label=k_feedback_label,k_feedback=k_feedback,k_feedback_t=k_feedback_t,k_feedback_label_t=k_feedback_label_t, resize=resize, indicator=indicator, finished=finished, cstreak=cstreak))
     k_four.place(relx = 0.77, rely = .88, relwidth = .37, relheight = 0.17, anchor = ctk.CENTER)
 
     cstreak_frame = ctk.CTkFrame(main_frame, fg_color=cream)
@@ -910,7 +965,7 @@ def kana_t():
     k_romaji.place(relx= 0.57, rely = .77, relwidth = .5, relheight = .2, anchor = ctk.CENTER)  
 
     k_entry_key = ctk.CTkButton(main_frame, fg_color="transparent", hover= None)  
-    k_romaji.bind("<Return>", lambda _event: kap.check_answer(button = k_four, k_target_l=k_target_l, k_one=k_one, k_two=k_two, k_three=k_three, k_four=k_four,k_target_lt=k_target_lt, k_romaji=k_romaji, k_feedback_label=k_feedback_label,k_feedback=k_feedback,k_feedback_t=k_feedback_t,k_feedback_label_t=k_feedback_label_t, resize=resize,cstreak=cstreak))
+    k_romaji.bind("<Return>", lambda _event: kap.check_answer(button = k_four, k_target_l=k_target_l, k_one=k_one, k_two=k_two, k_three=k_three, k_four=k_four,k_target_lt=k_target_lt, k_romaji=k_romaji, k_feedback_label=k_feedback_label,k_feedback=k_feedback,k_feedback_t=k_feedback_t,k_feedback_label_t=k_feedback_label_t, resize=resize,indicator=indicator, finished=finished, cstreak=cstreak))
     k_entry_key.place(relx=0, rely=0,relwidth=.001, relheight = .0001) 
 
     cstreak_frame = ctk.CTkFrame(main_frame, fg_color=cream)
@@ -940,7 +995,7 @@ def kanji_mrt():
     mr_target_lt = ctk.CTkLabel(main_frame, fg_color=pink, border_color=cream, border_width=5, corner_radius=5, font=(coolfont,55, "bold"),text_color=cream)
     mr_target_lt.place(relx= 0.57, rely= 0.5, relwidth = 0.8, relheight = 0.2, anchor = ctk.CENTER) 
 
-    text_just_t = ctk.CTkLabel(mr_target_lt, fg_color = pink, font=(coolfont,55, "bold"))
+    text_just_t = ctk.CTkLabel(mr_target_lt, fg_color = pink, font=(coolfont,55, "bold"), text_color = cream)
     text_just_t.place(relx=.39,rely=.5,relwidth=.7,relheight=.9, anchor = ctk.CENTER)
 
     mr_romaji = ctk.CTkEntry(main_frame, fg_color=brown, font=(coolfont, 40), placeholder_text="", justify = "center", border_width=5, border_color=cream,text_color=cream)      
@@ -1251,7 +1306,7 @@ def radical_build():
     target = ctk.CTkLabel(back, fg_color=pink, border_color=dpink,border_width=4, font = (coolfont,40), corner_radius=5,text_color = cream)
     target.place(relx=.5, rely = .12,relwidth = .8, relheight = .17, anchor = ctk.CENTER)
 
-    assemble = ctk.CTkLabel(back, fg_color=dpink, border_width=0,border_color=cream,  font=(coolfont,30), text_color=cream, corner_radius=5, text = "Current Selection: ", wraplength = 600)
+    assemble = ctk.CTkLabel(back, fg_color=dpink, border_width=0,border_color=cream,  font=(coolfont,25), text_color=cream, corner_radius=5, text = "Current Selection: ", wraplength = 600)
     assemble.place(relx=.5, rely = .34,relwidth = .9, relheight = .23, anchor = ctk.CENTER)
 
     choices = ctk.CTkFrame(back, fg_color=dpink, border_color=cream, border_width=2)
@@ -1318,7 +1373,7 @@ def meaning_connect():
 
 
     kai_talk = ctk.CTkLabel(kai_back,fg_color = pink, border_color=cream , border_width=3,corner_radius=5, text = "Let's get started! Just press a button then press its match!",wraplength=200,font=(coolfont,20),text_color = cream)
-    kai_talk.place(relx = .5,rely=.2,relwidth = .9,relheight = .35,anchor = ctk.CENTER)
+    kai_talk.place(relx = .5,rely=.2,relwidth = .9,relheight = .33,anchor = ctk.CENTER)
 
 
     tezt_go = ctk.CTkButton(main_frame,fg_color = "blue", command=lambda: indicator(whackaa))
@@ -1660,24 +1715,32 @@ def deck_check():
 
 def add_deck_rev():
     global options
-    ext.c_deck = options.get()
+    c_dec = options.get()
+    ext.c_deck = c_dec.rsplit(" ", 1)[0]
     print("LETS CHECK")
     print(ext.c_deck)
     print("LETS CHECK")
     if ext.c_deck == "None":
         options.configure(fg_color=ext.wrong,button_color=ext.wrong,button_hover_color=ext.dwrong, dropdown_fg_color=ext.wrong,dropdown_hover_color=ext.dwrong)
+    elif c_dec == "Nothing to review!!":
+        ext.rn = "kai"
+        indicator(finished)
     else:
         indicator(kanji_m)
         kp.load_new_deck_0(m_target_l, m_one, m_two,m_three, m_four, m_target_lt, m_romaji, indicator, finished)
 
 def add_deck_revt():
     global options
-    ext.c_deck = options.get()
+    c_dec = options.get()
+    ext.c_deck = c_dec.rsplit(" ", 1)[0]
     print("LETS CHECK")
     print(ext.c_deck)
     print("LETS CHECK")
     if ext.c_deck == "None":
         options.configure(fg_color=ext.wrong,button_color=ext.wrong,button_hover_color=ext.dwrong, dropdown_fg_color=ext.wrong,dropdown_hover_color=ext.dwrong)
+    elif c_dec == "Nothing to review!!":
+            ext.rn = "kai"
+            indicator(finished)
     else:
         indicator(kanji_mt)
         kp.load_new_deck_0(m_target_l, m_one, m_two,m_three, m_four, m_target_lt, m_romaji, indicator, finished)
@@ -1883,10 +1946,13 @@ def delete_button():
     if len(deck) == 0:
         if deck == ext.deck_n["ext_1"]:
             ext.ext1 = "Y"
+            ext.title1 = "Empty Deck"
         if deck == ext.deck_n["ext_2"]:
             ext.ext2 = "Y"    
+            ext.title2 = "Empty Deck"
         if deck == ext.deck_n["ext_3"]:
             ext.ext3 = "Y"
+            ext.title3 = "Empty Deck"
             
     indicator(view)
     view_load(deck)

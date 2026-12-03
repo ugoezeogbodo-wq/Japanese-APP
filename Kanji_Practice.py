@@ -4,8 +4,8 @@ import random
 import Extra as ext
 
 stages = {
-    0: dt.timedelta(seconds=5),
-    1: dt.timedelta(minutes=1),
+    0: dt.timedelta(seconds=1),
+    1: dt.timedelta(seconds=1),
     2: dt.timedelta(minutes=5),
     3: dt.timedelta(minutes=10),
     4: dt.timedelta(days=1),
@@ -479,7 +479,7 @@ def check_answer_0(button, target_l, one, two, three, four, target_lt,romaji,fee
                                                     feedback_t.active_pil_image = ext.kai_wrong_image._light_image
                                                 resize()
                                             else:
-                                                feedback_label_t.configure(text="Don't worry, we all make mistakes. Remember "+ target["mnemonic_meaning"] )
+                                                feedback_label_t.configure(text="Don't worry, we all make mistakes. Remember "+ target["mnemonic_reading"] )
                                                 feedback_t.configure(image = ext.kai_wrong_image)
                                                 if ext.mode == "D":
                                                     feedback_t.active_pil_image = ext.kai_wrong_image._dark_image
