@@ -31,12 +31,28 @@ I'm a passionate software developer and student focused on building clean, effic
 <img width="807" height="598" alt="ss3" src="https://github.com/user-attachments/assets/eca5d907-e656-46d0-b391-de685a8a71f6" />
 <img width="807" height="597" alt="ss2" src="https://github.com/user-attachments/assets/878d5022-67b3-496d-8078-fc875892c7e2" />
 
-### 💻 How to Use
+## How to Run (Windows — No Python Required)
+
+1. Go to the **Releases** section on the right side of this repository (or open the latest release).
+2. Download the `Zip.Zip.Japanese.zip` archive under **Assets**.
+3. **Extract all files first:** Right-click the downloaded `.zip` file and select **Extract All...** (do not run the app directly from inside the compressed folder).
+4. Open the extracted folder and double-click **`Jya Jya Japanese.exe`** to launch the app.
+
+> **Note:** Keep `Jya Jya Japanese.exe`, the `_internal` folder, and the accompanying data/JSON files together in the extracted directory so assets load and progress saves properly.
+
+
+## Run From Source
+
+If you want to run or modify the code directly instead of using the release build:
+
+### Prerequisites
+- **Git** installed
+- **Python 3.13** installed (make sure **Add Python to PATH** is checked on Windows)
 
 1. **Clone the repository**
    ```bash
    git clone https://github.com/ugoezeogbodo-wq/Japanese-APP.git
-   ```
+   cd Japanese-APP
 
 2. **Install dependencies**
    ```bash
@@ -45,6 +61,5 @@ I'm a passionate software developer and student focused on building clean, effic
 
 3. **Run the application**
    ```bash
-   cd Japanese-APP
    python Fun_Japanese_Learning_GUI.py
    ```
