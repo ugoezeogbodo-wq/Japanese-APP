@@ -18,7 +18,7 @@ I'm a passionate software developer and student focused on building clean, effic
 ### 1. Jya Jya Japanese (Japanese Character Learning Application)
 *An interactive desktop application designed to optimize Hiragana, Katakana, and Kanji retention through gamified exercises and custom scheduling.
 
-[![Status](https://img.shields.io/badge/Status-Work%20in%20Progress-yellow?style=flat-square)]()
+[![Status](https://img.shields.io/badge/Status-Finished-brightgreen?style=flat-square)]()
 
 * **Custom Spaced-Repetition Algorithm:** Engineered a backend algorithm that calculates review intervals dynamically based on real-time user accuracy and error rates.
 * **Interactive Mascot Helpers:** Developed event-driven character assistants with distinct personalities to deliver contextual mnemonics, real-time motivation, and personalized feedback.
@@ -30,3 +30,21 @@ I'm a passionate software developer and student focused on building clean, effic
 <img width="809" height="598" alt="ss1" src="https://github.com/user-attachments/assets/77694e4e-6fe8-4306-8397-8b498e819c52" />
 <img width="807" height="598" alt="ss3" src="https://github.com/user-attachments/assets/eca5d907-e656-46d0-b391-de685a8a71f6" />
 <img width="807" height="597" alt="ss2" src="https://github.com/user-attachments/assets/878d5022-67b3-496d-8078-fc875892c7e2" />
+
+### 💻 How to Use
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/ugoezeogbodo-wq/Japanese-APP.git
+   ```
+
+2. **Install dependencies**
+   ```bash
+   pip install customtkinter pillow jaconv
+   ```
+
+3. **Run the application**
+   ```bash
+   cd Japanese-APP
+   python Fun_Japanese_Learning_GUI.py
+   ```
