@@ -63,3 +63,10 @@ If you want to run or modify the code directly instead of using the release buil
    ```bash
    python Fun_Japanese_Learning_GUI.py
    ```
+
+   ## Feedback
+Have thoughts, bugs, or suggestions? Submit them using the form below:
+- **Feedback Form:** https://forms.gle/bHabrGxX7DSWQ5Gz5
+
+## Important
+- **Display & Resizing Caution:** On smaller laptop screens or certain display scaling settings, some images may appear stretched, clipped, or out of proportion. The app should still function as intended—a full layout and resizing fix is planned for the next update.
